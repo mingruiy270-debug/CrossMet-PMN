@@ -1,0 +1,39 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Local outputs
+results/*
+!results/.gitkeep
+external/*
+!external/README.md
+
+# Large optional reference resources
+data/*
+!data/README.md
+data_full_backup/
+*ligand_target_matrix_nsga2r_final.rds
+*GTEx_gene_median_tpm.gct.gz
+
+# Temporary files and diagnostics
+_archive/
+_diagnostics/
+tmp/
+temp/
+*.tmp
+*.log
+
+# Figure build artifacts
+outputs_panels_png_pdf/
+figure_output/
+*.png
+*.pdf
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
