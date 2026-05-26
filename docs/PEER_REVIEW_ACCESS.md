@@ -50,6 +50,12 @@ Generated anonymous URL for this review release:
 https://anonymous.4open.science/r/CrossMet-PMN-F0F1/README.md
 ```
 
+Access status:
+
+- command-line unauthenticated request returned HTTP 200;
+- manual incognito/private-browser inspection passed;
+- README, `core/`, `docs/`, `examples/example_layer1_minimal.R` and `docs/CODE_AVAILABILITY_STATEMENT.md` were confirmed visible.
+
 ### 3. Supplementary Software Backup
 
 Upload a frozen archive of this folder to the journal submission system as a backup file, for example:
