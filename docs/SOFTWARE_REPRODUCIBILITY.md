@@ -6,7 +6,7 @@ This document records the reproducibility policy for the CrossMet-PMN code relea
 
 During peer review, the CrossMet-PMN Layer 1 source code will be available through:
 
-- Anonymized read-only repository: `[ANONYMOUS_GITHUB_URL]`
+- Anonymized read-only repository: `https://anonymous.4open.science/r/CrossMet-PMN-F0F1/README.md`
 - Frozen review archive: `CrossMet-PMN_code_review.zip`
 
 After acceptance, the final public code will be made available at:

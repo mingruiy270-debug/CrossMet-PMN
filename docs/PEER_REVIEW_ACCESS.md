@@ -44,10 +44,10 @@ Recommended settings:
 - keep the mirror read-only for reviewers;
 - verify that README links, code files and small bundled reference objects are browsable through the anonymous mirror.
 
-Record the generated anonymous URL as:
+Generated anonymous URL for this review release:
 
 ```text
-[ANONYMOUS_GITHUB_URL]
+https://anonymous.4open.science/r/CrossMet-PMN-F0F1/README.md
 ```
 
 ### 3. Supplementary Software Backup
@@ -65,7 +65,7 @@ This archive is not the primary browsing interface, but it protects against exte
 Use the following wording during peer review:
 
 ```text
-The CrossMet-PMN source code, reproducibility scripts, bundled lightweight reference objects and example Layer 1 workflow are available for peer review through an anonymized read-only repository: [ANONYMOUS_GITHUB_URL]. A frozen review archive containing the same code bundle, manifest and reproducibility documentation is provided as Supplementary Software. Upon acceptance, the repository will be made public on GitHub and archived in Zenodo or OSF with a permanent DOI.
+The CrossMet-PMN source code, reproducibility scripts, bundled lightweight reference objects and example Layer 1 workflow are available for peer review through an anonymized read-only repository: https://anonymous.4open.science/r/CrossMet-PMN-F0F1/README.md. A frozen review archive containing the same code bundle, manifest and reproducibility documentation is provided as Supplementary Software. Upon acceptance, the repository will be made public on GitHub and archived in Zenodo or OSF with a permanent DOI.
 ```
 
 If the submission system does not allow external links, place the anonymous URL in the confidential comments to the editor and provide the frozen archive as Supplementary Software.
@@ -90,4 +90,3 @@ Use the following wording after public deposition:
 ```text
 The CrossMet-PMN source code, reproducibility scripts, bundled lightweight reference objects and example Layer 1 workflow are publicly available at [GITHUB_URL] under the MIT License. The manuscript-associated release is archived at [ZENODO_OR_OSF_DOI] and corresponds to release tag [RELEASE_TAG] and commit [COMMIT_HASH].
 ```
-
