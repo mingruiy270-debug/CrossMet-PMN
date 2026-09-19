@@ -1,0 +1,37 @@
+{
+  "schema_version": "6R.config.1",
+  "recipe_id": "GSE41258_CEL_RMA",
+  "gse": "GSE41258",
+  "platform": "GPL96",
+  "cancer": "CRC",
+  "species": "Homo sapiens",
+  "profile": "joint",
+  "targets": [
+    "Lung",
+    "Liver"
+  ],
+  "arrays": "arrays.tsv",
+  "mapping": "probe_mapping.tsv",
+  "intake_template": "intake_template.json",
+  "background": "background/background.json",
+  "preprocessing": "affy_RMA_hgu133a",
+  "engine": "affy",
+  "platform_package": "hgu133acdf",
+  "summarization": "probeset",
+  "model": "crc_six_group_gls",
+  "trend_rule": "frozen_mean_variance_rule",
+  "robust": true,
+  "normalization_scope": "included_arrays_within_study",
+  "gene_aggregation": "mean_log2_by_unique_NCBIGene",
+  "replicate_aggregation": "equal_array_mean_within_frozen_donor_tissue_unit",
+  "model_fit_universe": "all_finite_nonconstant_uniquely_mapped_genes_before_background",
+  "label_set": null,
+  "redistribution_status": "local_only",
+  "raw_origin": "GEO_official_CEL",
+  "raw_downloads": 320,
+  "design_review": {
+    "status": "reviewed",
+    "reviewer": "inherited_project_design_audit_not_new_human_user_review",
+    "evidence": "inherited audited design; explicit raw array inventory and replicate mapping; not an independent human review"
+  }
+}

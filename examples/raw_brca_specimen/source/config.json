@@ -1,0 +1,55 @@
+{
+  "schema_version": "6D.config.2",
+  "study_id": "GSE42568_CEL_RMA_specimen",
+  "cancer": "BRCA",
+  "species": "Homo sapiens",
+  "profile": "source",
+  "targets": [
+    "Lung"
+  ],
+  "input_kind": "statistics",
+  "data": "data.tsv.gz",
+  "universe": "universe.tsv",
+  "samples": "samples.tsv",
+  "background": "background/background.json",
+  "label_set": null,
+  "design_review": {
+    "status": "reviewed_specimen_scope",
+    "reviewer": "project_execution_review_not_independent_human_trial",
+    "evidence": "Martinez2008 p522:17 non-cancerous biopsies; Clarke2013 p2301:104primary cases; donor links unknown; specimen-level working model only"
+  },
+  "model": {
+    "statistic_type": "moderated_t",
+    "scale": "log2",
+    "source_locator": "statistics.tsv.gz|CEL_RMA_actual_refit",
+    "donor_handling": "not_estimated_specimen_working_model",
+    "design_rank": 2,
+    "design_columns": 2,
+    "residual_df": 119
+  },
+  "mapping": {
+    "version": "GPL570_SOFT_and_existing_frozen_human_gene_info",
+    "source": "probe_mapping.tsv"
+  },
+  "completeness": {
+    "scope": "full_measured_gene_universe",
+    "source_locator": "universe.tsv|all_mapped_expression_genes_before_background",
+    "selection": "measurement_mapping_estimability_only"
+  },
+  "contrasts": [
+    {
+      "id": "primary",
+      "case_role": "primary_tumor",
+      "control_role": "normal_primary",
+      "pairing": "unknown",
+      "normal_tissue": "Breast"
+    }
+  ],
+  "notes": "non-cancerous biopsy comparison; specimen independence unverified; new BRCA source with frozen C1 lung K",
+  "analysis_contract": "6F.1",
+  "analysis_scope": "specimen_exploratory",
+  "statistical_unit": "specimen",
+  "independence_status": "unverified",
+  "formal_inference_status": "withheld_unverified_donor_structure",
+  "upstream_expression": "upstream_expression.json"
+}

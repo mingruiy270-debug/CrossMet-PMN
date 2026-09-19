@@ -1,0 +1,121 @@
+{
+  "status": "validated_for_specimen_exploration",
+  "schema_version": "6D.admission.1",
+  "profile": "source",
+  "input_kind": "statistics",
+  "study_id": "GSE42568_CEL_RMA_specimen",
+  "cancer": "BRCA",
+  "background_id": "BRCA_GSE176078_source_C1_Lung_K",
+  "input_genes": 19977,
+  "integrable_genes": 12390,
+  "excluded": {
+    "background_not_covered": 7587
+  },
+  "expression_reference_N": 12390,
+  "expression_reference_members_locator": "coverage.tsv|status=included",
+  "source_background_reference": "BRCA_source_reference_and_frozen_C1_receiver_reference",
+  "structural_validation": "passed",
+  "design_review": {
+    "status": "reviewed_specimen_scope",
+    "reviewer": "project_execution_review_not_independent_human_trial",
+    "evidence": "Martinez2008 p522:17 non-cancerous biopsies; Clarke2013 p2301:104primary cases; donor links unknown; specimen-level working model only"
+  },
+  "model": {
+    "statistic_type": "moderated_t",
+    "scale": "log2",
+    "source_locator": "statistics.tsv.gz|CEL_RMA_actual_refit",
+    "donor_handling": "not_estimated_specimen_working_model",
+    "design_rank": 2,
+    "design_columns": 2,
+    "residual_df": 119
+  },
+  "completeness": "declared_complete_and_structurally_checked_not_independent_upstream_audit",
+  "formal_context": "withheld_unverified_donor_structure",
+  "label_status": "not_provided",
+  "scientific_limit": "specimen working-model ranking; donor independence unverified; new BRCA source with frozen C1 lung K; not PMN causality",
+  "analysis_contract": "6F.1",
+  "analysis_scope": "specimen_exploratory",
+  "statistical_unit": "specimen",
+  "independence_status": "unverified",
+  "formal_inference_status": "withheld_unverified_donor_structure",
+  "source_population": {
+    "fibroblast": {
+      "n_donors": 18,
+      "clinical_subtype_counts": {
+        "HER2+": 4,
+        "TNBC": 7,
+        "ER+": 7
+      },
+      "identity": "author_Cancer_Epithelial_or_CAFs",
+      "treatment": "individual_status_not_in_public_annotation"
+    },
+    "malignant_epithelial": {
+      "n_donors": 20,
+      "clinical_subtype_counts": {
+        "HER2+": 3,
+        "ER+": 9,
+        "TNBC": 8
+      },
+      "identity": "author_Cancer_Epithelial_or_CAFs",
+      "treatment": "individual_status_not_in_public_annotation"
+    }
+  },
+  "prepare_refits_expression": false,
+  "upstream_expression": {
+    "schema_version": "6R.provenance.2",
+    "status": "complete",
+    "model_refitted": true,
+    "raw_origin": "GEO_CEL",
+    "preprocessing": "affy_RMA_hgu133plus2",
+    "study_id": "GSE42568_CEL_RMA_specimen",
+    "summary": {
+      "status": "complete",
+      "recipe_id": "GSE42568_CEL_RMA_specimen",
+      "preprocessing": "affy_RMA_hgu133plus2",
+      "arrays": 121,
+      "analysis_units": 121,
+      "input_genes": 19977,
+      "fit_genes": 19977,
+      "design_rank": 2,
+      "design_columns": 2,
+      "residual_df": 119,
+      "trend": true,
+      "robust": true,
+      "mean_variance_spearman": 0.628,
+      "decile_logvariance_range": 3.3668,
+      "model_refitted": true,
+      "scientific_role": "specimen_working_model_ranking_only_unknown_dependence_can_affect_ranks",
+      "statistical_unit": "specimen",
+      "independence_status": "unverified",
+      "formal_inference_status": "withheld_unverified_donor_structure"
+    },
+    "R_environment": {
+      "status": "ready",
+      "profile": "BRCA",
+      "R": "4.5.1",
+      "platform": "x86_64-w64-mingw32",
+      "tempdir": "not_distributed_machine_local_path",
+      "library": "not_distributed_machine_local_path",
+      "packages": {
+        "jsonlite": "2.0.0",
+        "limma": "3.66.0",
+        "statmod": "1.5.2",
+        "Matrix": "1.7.4",
+        "clubSandwich": "0.7.0",
+        "affyio": "1.80.0",
+        "affy": "1.88.0",
+        "hgu133plus2cdf": "2.18.0",
+        "edgeR": "4.8.2"
+      }
+    },
+    "source_locator": "arrays.tsv; statistics.tsv.gz; model_summary.json",
+    "independence": "bulk specimen independence unverified; new BRCA source; frozen C1 lung K",
+    "analysis_contract": "6F.1",
+    "analysis_scope": "specimen_exploratory",
+    "statistical_unit": "specimen",
+    "independence_status": "unverified",
+    "formal_inference_status": "withheld_unverified_donor_structure"
+  },
+  "upstream_model_refitted": true,
+  "upstream_verification": "recorded_R_fit_receipt_not_independent_raw_reexecution_by_prepare"
+}

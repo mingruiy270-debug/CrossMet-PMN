@@ -1,0 +1,28 @@
+{
+  "schema_version": "6A.1",
+  "case_id": "crc41258",
+  "family": "CRC",
+  "scenarios": [
+    "CRC41258_Lung",
+    "CRC41258_Liver"
+  ],
+  "methods": [
+    "D1",
+    "source_D",
+    "S_K"
+  ],
+  "budgets": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "components": "inputs/components.tsv.gz",
+  "facts": "inputs/facts.jsonl.gz",
+  "sources": "inputs/source_records.jsonl.gz",
+  "labels": "inputs/labels.tsv",
+  "label_version": "BC1",
+  "redistribution_status": "checked_derivative_export_with_resource_terms",
+  "context": "inputs/context.tsv.gz",
+  "crc_config": "inputs/crc_config.json"
+}

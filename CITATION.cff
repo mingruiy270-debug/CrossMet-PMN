@@ -1,16 +1,9 @@
 cff-version: 1.2.0
-message: "If you use CrossMet-PMN, please cite the associated manuscript and archived software release."
-title: "CrossMet-PMN: a paracrine-aware computational framework for prioritizing organ-specific pre-metastatic niche mediator candidates"
+message: "Cite the CrossMet-PMN software and each original data/resource source used."
+title: "CrossMet-PMN: Candidate prioritisation and evidence audit"
 type: software
-version: "1.0.0"
-date-released: "2026-05-26"
+version: 0.7.0
 authors:
-  - name: "CrossMet-PMN Consortium"
+  - name: "CrossMet-PMN"
 license: MIT
-abstract: "CrossMet-PMN is an R/Python computational framework for Layer 1 candidate prioritization of secreted, paracrine-compatible mediators of organ-specific pre-metastatic niche biology, with bundled lightweight reference caches and reproducibility utilities."
-keywords:
-  - pre-metastatic niche
-  - computational biology
-  - robust rank aggregation
-  - paracrine signaling
-  - metastasis
+abstract: "Interpretable candidate prioritisation with explicit source, missing-evidence and evaluation boundaries."

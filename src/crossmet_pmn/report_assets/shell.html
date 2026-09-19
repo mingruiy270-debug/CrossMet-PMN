@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data: blob:; font-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>{{ title }}</title><link rel="stylesheet" href="assets/style.css"></head>
+<body data-initial-scene="{{ initial_scene }}">
+<aside class="iconrail" aria-label="Workspace navigation"><a class="rail-logo" href="index.html" aria-label="CrossMet-PMN home"><img src="assets/logo.svg" alt="CrossMet-PMN"></a><button class="rail-button active" data-act="view" data-value="candidates" title="Candidates / 候选"><span>▱</span><small>Explore</small></button><button class="rail-button" data-act="view" data-value="evaluation" title="Evaluation / 评价"><span>▥</span><small>Evaluate</small></button><button class="rail-button" data-act="view" data-value="sources" title="Sources / 来源"><span>⌘</span><small>Sources</small></button><div class="rail-bottom"><span class="rail-help" title="Read-only offline report / 离线只读报告">?</span><small>{{ report_schema }}</small></div></aside>
+<header class="topbar"><button id="collapse" aria-label="Toggle sidebar">☰</button><a class="brand" href="index.html">CrossMet<span class="brand-pmn">–PMN</span></a><div id="breadcrumb"></div><div class="toptools"><span class="offline"><i></i> Offline</span><button id="lang" aria-label="Switch language">中文</button></div></header>
+<aside class="sidebar" id="sidebar"><div class="eyebrow">RESEARCH WORKSPACE</div><div class="side-subtitle">Candidate prioritisation<br>& evidence audit</div><div id="studies"></div><div class="side-rule"></div><nav id="navigation"></nav><div class="side-footer"><span class="local-badge">LOCAL ONLY</span><p id="side-note"></p><small>Scientific v2.1 · Report {{ report_schema }}</small></div></aside>
+<div class="workspace" id="workspace"><main id="main" tabindex="-1"><p>Loading local data…</p></main><aside id="detail" class="detail hidden" aria-label="Candidate details"></aside></div>
+<div id="error" class="error hidden" role="alert"></div>
+<script src="data/meta.js"></script><script src="assets/app.js"></script>
+</body></html>
+

@@ -1,0 +1,30 @@
+{
+  "schema_version": "6A.1",
+  "case_id": "pdac62452-main",
+  "family": "PA1",
+  "scenarios": [
+    "PDAC62452_Liver_PA1_main",
+    "PDAC62452_Lung_PA1_main"
+  ],
+  "methods": [
+    "source_D",
+    "S_only",
+    "S_K",
+    "K_only",
+    "primary_only",
+    "primary_effect",
+    "domain_Borda"
+  ],
+  "budgets": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "components": "inputs/components.tsv.gz",
+  "facts": "inputs/facts.jsonl.gz",
+  "sources": "inputs/source_records.jsonl.gz",
+  "labels": "inputs/labels.tsv",
+  "label_version": "PD1",
+  "redistribution_status": "checked_derivative_export_with_resource_terms"
+}

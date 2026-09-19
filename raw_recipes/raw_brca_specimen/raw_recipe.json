@@ -1,0 +1,41 @@
+{
+  "schema_version": "6R.config.2",
+  "recipe_id": "GSE42568_CEL_RMA_specimen",
+  "gse": "GSE42568",
+  "platform": "GPL570",
+  "cancer": "BRCA",
+  "species": "Homo sapiens",
+  "profile": "source",
+  "targets": [
+    "Lung"
+  ],
+  "arrays": "arrays.tsv",
+  "mapping": "probe_mapping.tsv",
+  "intake_template": "intake_template.json",
+  "background": "background/background.json",
+  "preprocessing": "affy_RMA_hgu133plus2",
+  "engine": "affy",
+  "platform_package": "hgu133plus2cdf",
+  "summarization": "probeset",
+  "model": "brca_specimen_working",
+  "trend_rule": "frozen_mean_variance_rule",
+  "robust": true,
+  "normalization_scope": "included_arrays_within_study",
+  "gene_aggregation": "mean_log2_by_unique_NCBIGene",
+  "replicate_aggregation": "one_array_per_declared_specimen",
+  "model_fit_universe": "all_finite_nonconstant_uniquely_mapped_genes_before_background",
+  "label_set": null,
+  "redistribution_status": "local_only",
+  "raw_origin": "GEO_official_CEL",
+  "raw_downloads": 121,
+  "design_review": {
+    "status": "reviewed_specimen_scope",
+    "reviewer": "project_execution_review_not_independent_human_trial",
+    "evidence": "Martinez2008 p522:17 non-cancerous biopsies; Clarke2013 p2301:104primary cases; donor links unknown; specimen-level working model only"
+  },
+  "analysis_contract": "6F.1",
+  "analysis_scope": "specimen_exploratory",
+  "statistical_unit": "specimen",
+  "independence_status": "unverified",
+  "formal_inference_status": "withheld_unverified_donor_structure"
+}

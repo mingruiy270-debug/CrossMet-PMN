@@ -1,0 +1,25 @@
+"""Portable installed-package smoke check; no GEO, R fitting or private inputs."""
+from pathlib import Path
+import argparse,subprocess,sys,json,gzip,csv
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--examples',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--report',action='store_true');a=p.parse_args()
+ examples=a.examples.resolve();out=a.out.resolve()
+ if out.exists() and any(out.iterdir()):raise ValueError('test output must be new/empty')
+ out.mkdir(parents=True,exist_ok=True)
+ import crossmet_pmn
+ assert crossmet_pmn.__version__=='0.7.0'
+ from crossmet_pmn.external import weight
+ assert abs(weight((1,3),2)-2/3)<1e-15 and weight(None,20)==0
+ def cli(*args,code=0):
+  r=subprocess.run([sys.executable,'-m','crossmet_pmn',*map(str,args)],cwd=out,capture_output=True,text=True,encoding='utf8')
+  if r.returncode!=code:raise AssertionError(r.stdout+r.stderr)
+  return r
+ cli('--version');recipe=examples/'frozen_crc41258/recipe.json'
+ cli('validate','--recipe',recipe);cli('run','--recipe',recipe,'--out',out/'crc')
+ run=json.loads((out/'crc/run.json').read_text(encoding='utf8'));assert run['ranking_rows']==75012 and run['dossiers']==69
+ cli('run','--recipe',recipe,'--out',out/'crc',code=2)
+ r=cli('doctor','--rscript',out/'does-not-exist',code=2);assert not (out/'does-not-exist').exists()
+ if a.report:cli('report','--results',out/'crc','--out',out/'report')
+ (out/'smoke.json').write_text(json.dumps({'status':'passed','version':crossmet_pmn.__version__,'report_tested':a.report,'scope':'software smoke,not new biological validation'},indent=2),encoding='utf8')
+ print('Smoke passed')
+if __name__=='__main__':main()

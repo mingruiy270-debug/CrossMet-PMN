@@ -1,0 +1,33 @@
+{
+  "schema_version": "6D.1",
+  "case_id": "local_GSE41258_CEL_RMA",
+  "study_id": "GSE41258_CEL_RMA",
+  "family": "LOCAL_joint",
+  "profile": "joint",
+  "cancer": "CRC",
+  "species": "Homo sapiens",
+  "scenarios": [
+    "GSE41258_CEL_RMA_Lung_joint",
+    "GSE41258_CEL_RMA_Liver_joint"
+  ],
+  "methods": [
+    "D1",
+    "source_D",
+    "S_K"
+  ],
+  "budgets": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "components": "inputs/components.tsv.gz",
+  "facts": "inputs/facts.jsonl.gz",
+  "sources": "inputs/source_records.jsonl.gz",
+  "config": "source/config.json",
+  "labels": "inputs/labels.tsv",
+  "label_version": "not_provided",
+  "label_status": "not_provided",
+  "redistribution_status": "local_only_pending_upstream_and_author_rights_confirmation",
+  "context": "inputs/context.tsv.gz"
+}

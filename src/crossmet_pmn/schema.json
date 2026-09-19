@@ -1,0 +1,54 @@
+{
+  "schema_version": "6A.1",
+  "baseline_interface": "stage5.2",
+  "scientific_baseline": "v2.1",
+  "rules": {
+    "UNREVIEWED_NOT_NEGATIVE": {
+      "trigger_and_limit": "No curated fact for this candidate; not evidence of absence",
+      "code": "crossmet_pmn.evidence.export"
+    },
+    "HPA_AMBIGUOUS": {
+      "trigger_and_limit": "HPA mapping unresolved; frozen eligibility is not reclassified",
+      "code": "crossmet_pmn.evidence.export"
+    },
+    "NO_RECEIVER": {
+      "trigger_and_limit": "Known receiver set empty; E2 remains permitted",
+      "code": "crossmet_pmn.evidence.export"
+    },
+    "PARTIAL_SOURCE": {
+      "trigger_and_limit": "One predefined lineage missing; denominator remains two",
+      "code": "crossmet_pmn.evidence.export"
+    },
+    "PUTATIVE_NOT_DNA_CONFIRMED": {
+      "trigger_and_limit": "PA1 source identity is reference-informed putative",
+      "code": "crossmet_pmn.evidence.export"
+    },
+    "DIRECTION_DISAGREEMENT": {
+      "trigger_and_limit": "Primary and lesion estimates have opposite signs",
+      "code": "crossmet_pmn.evidence.export"
+    }
+  },
+  "field_mapping": {
+    "CRC.case_id": "recipe case identity; explicit target to scenario map",
+    "CRC.gene_key": "gene",
+    "CRC.entrez_id": "candidate_id=NCBIGene:<id>",
+    "CRC.score_ranking_key": "score_key",
+    "external.gene": "gene",
+    "external.scenario": "scenario"
+  },
+  "source_roots": {
+    "input_bundle": "run.json input_bundle_relative_path; portable example inputs",
+    "installed_package": "installed crossmet_pmn resources"
+  },
+  "rank_key": [
+    "scenario",
+    "method",
+    "candidate_id"
+  ],
+  "evidence_key": [
+    "scenario",
+    "candidate_id",
+    "assertion_id"
+  ],
+  "expected_inputs_forbidden": true
+}

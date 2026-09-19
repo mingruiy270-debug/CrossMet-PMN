@@ -1,0 +1,8 @@
+{
+  "schema_version": "6B.context.1",
+  "count": 222,
+  "records": "records.tsv",
+  "sources": "source_records.jsonl.gz",
+  "redistribution_status": "local_only",
+  "scope": "project-level context; no automatic cross-scene attribution"
+}

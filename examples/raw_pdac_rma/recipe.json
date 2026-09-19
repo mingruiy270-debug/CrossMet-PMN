@@ -1,0 +1,37 @@
+{
+  "schema_version": "6D.1",
+  "case_id": "local_GSE62452_CEL_RMA",
+  "study_id": "GSE62452_CEL_RMA",
+  "family": "LOCAL_source",
+  "profile": "source",
+  "cancer": "PDAC",
+  "species": "Homo sapiens",
+  "scenarios": [
+    "GSE62452_CEL_RMA_Lung_source",
+    "GSE62452_CEL_RMA_Liver_source"
+  ],
+  "methods": [
+    "source_D",
+    "S_only",
+    "S_K",
+    "K_only",
+    "primary_only",
+    "primary_effect",
+    "domain_Borda"
+  ],
+  "budgets": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "components": "inputs/components.tsv.gz",
+  "facts": "inputs/facts.jsonl.gz",
+  "sources": "inputs/source_records.jsonl.gz",
+  "config": "source/config.json",
+  "labels": "inputs/labels.tsv",
+  "label_version": "not_provided",
+  "label_status": "not_provided",
+  "redistribution_status": "local_only_pending_upstream_and_author_rights_confirmation",
+  "context": "inputs/context.tsv.gz"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "6A.1",
+  "case_id": "op1-gse6988",
+  "family": "OP1",
+  "scenarios": [
+    "GSE6988_available_moderated"
+  ],
+  "methods": [
+    "D1",
+    "source_D",
+    "D_only",
+    "primary_only",
+    "S_only",
+    "K_only",
+    "S_K",
+    "D_S",
+    "primary_effect",
+    "simple_expression",
+    "secretome_only",
+    "domain_Borda",
+    "source_release"
+  ],
+  "budgets": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "components": "inputs/components.tsv.gz",
+  "facts": "inputs/facts.jsonl.gz",
+  "sources": "inputs/source_records.jsonl.gz",
+  "labels": "inputs/labels.tsv",
+  "label_version": "BC1",
+  "redistribution_status": "checked_derivative_export_with_resource_terms"
+}

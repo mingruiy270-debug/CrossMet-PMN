@@ -1,0 +1,51 @@
+{
+  "schema_version": "6D.config.1",
+  "study_id": "GSE62452_CEL_RMA",
+  "cancer": "PDAC",
+  "species": "Homo sapiens",
+  "profile": "source",
+  "targets": [
+    "Lung",
+    "Liver"
+  ],
+  "input_kind": "statistics",
+  "data": "statistics.tsv.gz",
+  "universe": "universe.tsv",
+  "samples": "samples.tsv",
+  "background": "background/background.json",
+  "label_set": null,
+  "design_review": {
+    "status": "reviewed",
+    "reviewer": "inherited_project_design_audit_not_new_human_user_review",
+    "evidence": "inherited audited design; explicit raw array inventory and replicate mapping; not an independent human review"
+  },
+  "model": {
+    "statistic_type": "moderated_t",
+    "scale": "log2",
+    "source_locator": "expression_statistics.tsv.gz|raw_CEL_RMA_actual_refit",
+    "donor_handling": "GLS donor block",
+    "design_rank": 3,
+    "design_columns": 3,
+    "residual_df": 127
+  },
+  "mapping": {
+    "version": "frozen_C1_or_PA1",
+    "source": "probe_mapping.tsv|frozen_platform_assignment"
+  },
+  "completeness": {
+    "scope": "full_measured_gene_universe",
+    "source_locator": "universe.tsv|all_mapped_expression_genes_before_background",
+    "selection": "measurement_mapping_estimability_only"
+  },
+  "contrasts": [
+    {
+      "id": "primary",
+      "case_role": "primary_tumor",
+      "control_role": "normal_primary",
+      "pairing": "partial",
+      "normal_tissue": "Pancreas"
+    }
+  ],
+  "formal_context": "formal_context.tsv.gz",
+  "notes": "CEL RMA reanalysis, not a replacement of archived author-processed results; fixed S/K background"
+}

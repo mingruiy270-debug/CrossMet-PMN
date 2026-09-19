@@ -1,0 +1,20 @@
+{
+  "schema_version": "6D.background.1",
+  "background_id": "BRCA_GSE176078_source_C1_Lung_K",
+  "species": "Homo sapiens",
+  "cancer": "BRCA",
+  "targets": [
+    "Lung"
+  ],
+  "rows": "rows.tsv.gz",
+  "references": "references.json",
+  "identity_limit": "author Cancer Epithelial/CAFs, not reclassified; treatment unknown; C1 eligibility and K are resource priors not BRCA PMN validation",
+  "redistribution_status": "local_only",
+  "source": "new GSE176078 donor-level S with unchanged C1 Lung K",
+  "source_donors": {
+    "fibroblast": 18,
+    "malignant_epithelial": 20
+  },
+  "source_count_provenance": "source_samples.tsv;source_means.tsv",
+  "minimum_cells_per_donor_lineage": 50
+}

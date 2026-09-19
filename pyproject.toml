@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crossmet-pmn"
+version = "0.7.0"
+description = "Frozen processed-input candidate ranking and traceable evidence export"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+report = ["Jinja2>=3.1,<4", "plotly>=6,<7", "matplotlib>=3.10,<4"]
+
+[project.scripts]
+crossmet = "crossmet_pmn.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+crossmet_pmn = ["schema.json", "benchmarks.json", "report_assets/*", "r_assets/*.R"]

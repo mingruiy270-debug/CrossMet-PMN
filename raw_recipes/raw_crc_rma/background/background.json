@@ -1,0 +1,22 @@
+{
+  "schema_version": "6D.background.1",
+  "background_id": "CRC_C1_frozen",
+  "species": "Homo sapiens",
+  "cancer": "CRC",
+  "targets": [
+    "Lung",
+    "Liver"
+  ],
+  "rows": "rows.tsv.gz",
+  "references": "references.json",
+  "labels": "labels.tsv",
+  "identity_limit": "fixed C1 source design",
+  "redistribution_status": "local_only",
+  "source": "existing admitted 6A components; no new resource query",
+  "source_donors": {
+    "fibroblast": 11,
+    "malignant_epithelial": 22
+  },
+  "source_count_provenance": "C1 evidence detail n_donors",
+  "minimum_cells_per_donor_lineage": 50
+}

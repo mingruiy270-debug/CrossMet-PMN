@@ -1,0 +1,22 @@
+{
+  "schema_version": "6D.background.1",
+  "background_id": "PDAC_PA1_main_frozen",
+  "species": "Homo sapiens",
+  "cancer": "PDAC",
+  "targets": [
+    "Lung",
+    "Liver"
+  ],
+  "rows": "rows.tsv.gz",
+  "references": "references.json",
+  "labels": "labels.tsv",
+  "identity_limit": "putative malignant identity; source data GSE155698; 14 malignant/9 fibroblast donors",
+  "redistribution_status": "local_only",
+  "source": "existing admitted 6A components; no new resource query",
+  "source_donors": {
+    "fibroblast": 9,
+    "putative_malignant_epithelial": 14
+  },
+  "source_count_provenance": "PA1 main admitted lineage donors",
+  "minimum_cells_per_donor_lineage": 50
+}

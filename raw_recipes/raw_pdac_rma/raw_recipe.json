@@ -1,0 +1,37 @@
+{
+  "schema_version": "6R.config.1",
+  "recipe_id": "GSE62452_CEL_RMA",
+  "gse": "GSE62452",
+  "platform": "GPL6244",
+  "cancer": "PDAC",
+  "species": "Homo sapiens",
+  "profile": "source",
+  "targets": [
+    "Lung",
+    "Liver"
+  ],
+  "arrays": "arrays.tsv",
+  "mapping": "probe_mapping.tsv.gz",
+  "intake_template": "intake_template.json",
+  "background": "background/background.json",
+  "preprocessing": "oligo_RMA_hugene10st_core",
+  "engine": "oligo",
+  "platform_package": "pd.hugene.1.0.st.v1",
+  "summarization": "core",
+  "model": "pdac_group_batch_gls",
+  "trend_rule": "TRUE",
+  "robust": true,
+  "normalization_scope": "included_arrays_within_study",
+  "gene_aggregation": "mean_log2_by_unique_NCBIGene",
+  "replicate_aggregation": "equal_array_mean_within_frozen_donor_tissue_unit",
+  "model_fit_universe": "all_finite_nonconstant_uniquely_mapped_genes_before_background",
+  "label_set": null,
+  "redistribution_status": "local_only",
+  "raw_origin": "GEO_official_CEL",
+  "raw_downloads": 130,
+  "design_review": {
+    "status": "reviewed",
+    "reviewer": "inherited_project_design_audit_not_new_human_user_review",
+    "evidence": "inherited audited design; explicit raw array inventory and replicate mapping; not an independent human review"
+  }
+}

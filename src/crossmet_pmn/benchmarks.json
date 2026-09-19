@@ -1,0 +1,86 @@
+{
+  "BC1": [
+    {
+      "stable_factor_id": "NCBIGene:9358",
+      "gene": "ITGBL1",
+      "cancer": "CRC",
+      "target": "Lung",
+      "role": "source_export",
+      "evidence_tier": "strict",
+      "study_family": "32139701",
+      "doi": "10.1038/s41467-020-14869-x"
+    },
+    {
+      "stable_factor_id": "NCBIGene:9358",
+      "gene": "ITGBL1",
+      "cancer": "CRC",
+      "target": "Liver",
+      "role": "source_export",
+      "evidence_tier": "strict",
+      "study_family": "32139701",
+      "doi": "10.1038/s41467-020-14869-x"
+    },
+    {
+      "stable_factor_id": "NCBIGene:51491",
+      "gene": "NOP16",
+      "cancer": "CRC",
+      "target": "Liver",
+      "role": "source_export",
+      "evidence_tier": "strict",
+      "study_family": "35027547",
+      "doi": "10.1038/s41419-022-04506-4"
+    },
+    {
+      "stable_factor_id": "NCBIGene:7422",
+      "gene": "VEGFA",
+      "cancer": "CRC",
+      "target": "Liver",
+      "role": "source_export",
+      "evidence_tier": "strict",
+      "study_family": "28455419",
+      "doi": "10.1158/0008-5472.can-16-3199"
+    },
+    {
+      "stable_factor_id": "NCBIGene:7076",
+      "gene": "TIMP1",
+      "cancer": "CRC",
+      "target": "Liver",
+      "role": "source_export",
+      "evidence_tier": "strict",
+      "study_family": "41511313",
+      "doi": "10.3390/cells15010029"
+    }
+  ],
+  "PD1": [
+    {
+      "stable_factor_id": "NCBIGene:4282",
+      "gene": "MIF",
+      "cancer": "PDAC",
+      "target": "Liver",
+      "role": "source_export",
+      "evidence_tier": "strict",
+      "study_family": "25985394",
+      "doi": "10.1038/ncb3169"
+    },
+    {
+      "stable_factor_id": "NCBIGene:3688",
+      "gene": "ITGB1",
+      "cancer": "PDAC",
+      "target": "Liver",
+      "role": "source_export",
+      "evidence_tier": "strict",
+      "study_family": "42332760",
+      "doi": "10.1186/s12967-026-08521-3"
+    },
+    {
+      "stable_factor_id": "NCBIGene:3569",
+      "gene": "IL6",
+      "cancer": "PDAC",
+      "target": "Liver",
+      "role": "source_export",
+      "evidence_tier": "strict",
+      "study_family": "30842658",
+      "doi": "10.1038/s41586-019-1004-y"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "domains": {
+    "D": "#597D9B",
+    "P": "#597D9B",
+    "S": "#73886B",
+    "K": "#A17688"
+  },
+  "methods": {
+    "D1": "#597D9B",
+    "source_D": "#99758D",
+    "S_K": "#637D69",
+    "D_only": "#A2B2BF",
+    "primary_only": "#837F99",
+    "S_only": "#A4AC94",
+    "K_only": "#B894A4",
+    "D_S": "#8B9276",
+    "primary_effect": "#AB8768",
+    "simple_expression": "#B3A274",
+    "secretome_only": "#839C99",
+    "domain_Borda": "#776F64",
+    "source_release": "#A89089"
+  }
+}
