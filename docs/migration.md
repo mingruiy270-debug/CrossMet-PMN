@@ -1,5 +1,5 @@
 # Migration from the earlier RRA workflow
 
-The original R-based eight-module RRA workflow remains in repository history. The0.7.0 default is the Python package and its fixed bounded R expression adapter. Do not pass the old truncated DEG input to the new full-universe contract, interpret Score as an RRA P value, or combine old/new rankings as one analysis. Frozen research-input reproduction and raw CEL/RMA-derived checkpoints have different identities. D1/source_D and source-only tasks have separate input requirements.
+Version 0.7.0 uses a Python ranking package with R adapters for the supported raw-expression recipes. Supply the complete measurable gene set and its reference components. The integrated score is a ranking quantity; the RRA workflow in repository history used a different statistic and a threshold-selected gene list.
 
-Git history is retained; no history rewrite is required for this migration. Historical resources were not all reassessed for unrestricted redistribution. Current source/assets and suitability of making all repository history public are different decisions. The repository remains private; use the verified anonymous source route for review.
+Choose a processed-input example to reproduce a reference ranking. Choose a CEL recipe to generate new expression statistics with the specified preprocessing. The [input guide](input-contract.md) lists the contrasts required by the joint and source profiles.

@@ -38,4 +38,4 @@ python3 -m venv .venv
 
 结果目录必须新建或为空；再次运行换一个输出目录。失败原因及处理见README中的故障指引。
 
-可搜索MXRA5查看完整档案，搜索AHCY检查资格过滤提示。D1、source_D与S+K使用既定定义，不能将D1总分解释为差异表达显著性。
+搜索 MXRA5 可查看其 14 个受体单元中的 AGER 和 AXL。两者作为网络先验进入受体表达均值，所引牙髓研究没有检验结合。在 CRC 肺联合排序中，MXRA5 属于 E2，合资格名次为 53，未进入前 20。GDF15 则按有实验依据的 GFRAL/RET 系统计一个单元，ERBB2 在此配置中排除。具体字段见[受体选择与结合证据](result-identities.md#receiver-selection-and-binding-evidence)。

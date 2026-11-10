@@ -1,10 +1,10 @@
 # Recorded supporting results
 
-These are existing audited result tables, not new experiments and not additional independent studies. The222 context records in examples/report_context retain separate task units. This directory also provides calibration, per-factor recovery/budget curves, resource sensitivity, LCM, NX1 and four-instance interpretation changes. GSE14297 appears in the evaluation matrix; all available/complete/common and moderated/CR2 configurations retain their identities.
+These tables give the recorded results for shortlist retrieval, resource sensitivity, expression-test calibration, paired LCM measurements and recurrence-site comparisons. The 222 records in `examples/report_context` supply accompanying context. Multiple configurations from one cohort share their study identity.
 
-Historical source locators were changed only from author drive roots to logical historical_v1.21:/scientific_record: identifiers. They identify the historical generating tables/code; they are NOT executable file paths or promises that every large upstream object is included. Numeric cells and row identities are retained. The per-factor weights, matrix and budget curves allow checking recorded recovery quantities, but do not recreate full upstream expression or simulations. Calibration/LCM/NX1 remain inspectable historical endpoints; own source records and original-study locators are preserved. Full automatic upstream reexecution is not a supported CLI claim.
+The source locators beginning with `historical_v1.21:` or `scientific_record:` identify the table or procedure that generated a record. Use the factor weights, evaluation matrix and curves to check reported shortlist metrics. The simulation and LCM tables report completed experiments.
 
-Do not treat software-test counts as biological validation, source direction as transport, or protein detection as PMN causality. NX1 non-adoption, inconclusive main association and opposite-direction sensitivities remain visible. Resource deletions and label-family deletion remain distinct; unknown resource independence remains unknown.
+For the exploratory three-study CRC comparison, the changes in supported liver factors at 20 eligible genes were +1 in GSE14297, 0 in GSE41258 and −1 in GSE6988 relative to the single-study source ranking. The formal ranking profiles remain D1 and source_D.
 
 Files and original row counts:
 
