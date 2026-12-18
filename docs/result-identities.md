@@ -11,13 +11,15 @@ Choose the example by the biological task and the expression input. The software
 | raw_pdac_rma |257,026 /174| Separate refit; no automatic frozen PA1 conclusions |
 | raw_brca_specimen |86,730 /93| Specimen exploration; no formal donor inference or labels |
 
-The three frozen examples total 449,753 rankings and 1,119 dossiers; repeated runs/methods do not add studies. Full paths, task, references, supported environment and redistribution states are in `../catalog.tsv`. Paths are relative to the project/distribution root, not an author's drive. Locally existing files are not automatically publicly distributed.
+The three frozen examples total 449,753 rankings and 1,119 dossiers; repeated runs/methods do not add studies. The [example catalogue](../catalog.tsv) gives each input path, task, reference set, expected counts and command. Output paths are relative to the directory where the command runs.
 
 Identity fields include case_id, input_layer, schema_version, profile, references and admission/provenance. A refit receipt records an upstream fit; prepare does not independently reexecute that fit. Scientific inference is separate from candidate scores and eligibility.
 
 ## Receiver selection and binding evidence
 
-The receiver average uses organ expression for the receptor units admitted to a ligand’s reference set. A unit can be one receptor or a required complex. Experimental evidence helps curate the set; confirmed binding does not add a numerical bonus. In the frozen CRC example, the `action` in a source record applies to the **named unit on that row**.
+By default, the receiver set contains the distinct receptor units listed for the candidate in the interaction resources, including unverified predictions. Before averaging organ expression, we applied the candidate-specific decisions in [Table S1d](../supporting_results/receiver_adjudications.tsv). Some decisions followed inspection of candidate lists. Each action applies to the **unit named on that row**. The table records 17 receptor decisions and one eligibility-only decision for CD44.
+
+A unit can be an individual receptor or a required complex. For a complex, the least abundant required subunit determines expression. Each measured unit with target-organ expression of at least 1 TPM contributes its organ-preference percentile. A measured value below that threshold contributes zero. Unknown contributions range from zero to one with the denominator held fixed. An empty set gives receiver bounds of zero and one. Binding evidence is recorded separately from this expression calculation.
 
 | Record | Experimental evidence | Treatment in the receiver average |
 | --- | --- | --- |
@@ -25,7 +27,7 @@ The receiver average uses organ expression for the receptor units admitted to a 
 | GDF15 with GFRAL and RET | GDF15 binds GFRAL. RET is required for signalling. | The GDF15 model uses GFRAL/RET as one required unit. Standalone GFRAL and RET entries are excluded to count the system once. |
 | GDF15 with ERBB2 | The evidence cited for the GFRAL/RET system does not establish whether GDF15 binds ERBB2. | ERBB2 was excluded by the GDF15-specific restriction to the characterised system. |
 
-**Reading the frozen records.** The supplied source snapshots retain the original row-level field `direct_binding_verified`. On the standalone GDF15–GFRAL row it reads `False`; the accepted GFRAL/RET unit reads `True`. The experimental binding target in both rows is GFRAL. Read these values together with `action` and `evidence_basis`. A removed standalone unit is not a negative binding assay. Supplementary Table S1d separates the experimental finding from the scoring action. The CRC–lung example gives MXRA5 an E2 classification and eligible rank 53; GDF15 qualifies as E1 even though its lung receiver contribution is zero.
+**Reading the frozen records.** For biological interpretation, use [Table S1d](../supporting_results/receiver_adjudications.tsv). The supplied source snapshots retain the original row-level field `direct_binding_verified`. On the standalone GDF15–GFRAL row it reads `False`; the accepted GFRAL/RET unit reads `True`. The experimental binding target in both rows is GFRAL. Read these values together with `action` and `evidence_basis`. A removed standalone unit is not a negative binding assay. For GSE41258 lung, the joint MXRA5 score is 0.7633 at both bounds. MXRA5 ranks 55th overall and 53rd among eligible candidates (E2), outside the first 20. GDF15 qualifies as E1 and its lung receiver contribution is zero.
 
 ## Evidence and reproducibility
 

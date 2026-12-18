@@ -1,7 +1,12 @@
 # Changelog
 
-## 0.7.0
+## Documentation accompanying the accepted paper
 
-Replaces the default eight-module RRA entry with the tested Python evidence-ranking/report interface and bounded R CEL adapter. Retains the frozen D1/source_D/S+K definitions, qualification and budgets. Adds portable six-identity examples, attribution, explicit missing-evidence semantics, report coverage and anonymous-source installation. Full-context gzip storage is accepted only with the same strict content checks. No new scientific labels, tuning or performance claim. Historical results preserve original input/software identities.
+The default branch provides direct installation and report links, the paper’s resource provenance (Table S1a), and the distinction between binding evidence and receiver scoring decisions (Table S1d). The software and numerical examples correspond to v0.7.0.
 
-Release availability and anonymous-mirror synchronization are checked separately; the version number alone does not establish publication or clinical readiness.
+## 0.7.0 — 2026-09-19
+
+- Introduced the Python 3.12 command line, offline reports and R workflows for three fixed CEL studies.
+- Added six examples covering processed research inputs and previously fitted expression statistics.
+- Documented the joint and source rankings, extracellular eligibility, missing-evidence bounds, ties and support-set coverage.
+- Kept the earlier RRA approach in the `review-v1.*` history. See [migration](docs/migration.md).

@@ -1,10 +1,10 @@
 # Troubleshooting
 
-- Use Python3.12 and the environment's python -m crossmet_pmn if a launcher is not found. Core scoring needs no optional report packages.
-- Install [report] before requesting HTML. A successful scientific run followed by failed rendering is reported as analysis_complete/report_failed; preserve valid tables, correct the report issue and rerun report into a new directory.
-- Outputs must be new or empty. Never erase input or old results to bypass this check.
-- Wrong schema, references, methods, mapping, sample roles, corrupted gzip or missing sources require input correction. Unknown is not zero. Source profiles need no Lesion; joint profiles do.
-- R doctor does not install packages. Use an isolated R library and a Windows R temporary path without spaces. The configured R/bioconductor/platform packages must match the fixed recipe. No automatic expression refit is performed by inspect or prepare.
-- Missing labels, empty strict labels and zero hits differ. BRCA formal donor inference remains withheld.
-- Keep all report files together. The anonymous server does not anonymize binary files and limits individual file size; download small source/input files and generate large reports locally. Private Release URLs are not sufficient anonymous access.
-- Known support is specific Windows/Ubuntu Python3.12 and Windows raw-R scope, not arbitrary systems or GSEs. See THIRD_PARTY.md for permissions separate from computational success.
+- **Wrong Python version or missing command.** Use Python 3.12 and run `python -m crossmet_pmn --version` with the same interpreter you used for installation.
+- **Missing report packages.** From the repository root, run `python -m pip install -c docs/constraints.txt ".[report]"`. If the run completed but rendering failed, keep the scientific tables and use `report` with a new destination.
+- **Missing examples.** The wheel contains the program. Download the [example archive](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.0/crossmet_pmn-0.7.0-examples.zip) or use the repository checkout. Keep the entire directory structure when extracting it.
+- **Output already exists.** Choose a fresh directory for each run or report. Keep the original inputs and previous results.
+- **Invalid input.** Check schema, references, method, mappings, sample roles and source records against the [input guide](input-contract.md). Only a joint profile requires the lesion contrast.
+- **R setup.** Use an isolated R library and a Windows temporary path without spaces. Check the version, platform and packages with `doctor` before using a [CEL recipe](raw-expression.md).
+- **Missing evaluation.** A run without labels has an empty evaluation table. PDAC lung has an empty strict reference set and undefined recall. PDAC liver has a non-empty reference set and zero hits at 20 eligible candidates.
+- **Broken report links.** Extract the full report ZIP and open its top-level `index.html`. To move a report, copy its whole directory. Publication links require internet access.
