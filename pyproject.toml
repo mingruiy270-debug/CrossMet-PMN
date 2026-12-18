@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crossmet-pmn"
-version = "0.7.0"
-description = "Frozen processed-input candidate ranking and traceable evidence export"
+version = "0.7.1"
+description = "Rank extracellular candidates and trace their supporting evidence across metastatic organ contexts"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

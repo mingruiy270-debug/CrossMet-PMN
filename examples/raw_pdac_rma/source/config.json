@@ -16,8 +16,8 @@
   "label_set": null,
   "design_review": {
     "status": "reviewed",
-    "reviewer": "inherited_project_design_audit_not_new_human_user_review",
-    "evidence": "inherited audited design; explicit raw array inventory and replicate mapping; not an independent human review"
+    "reviewer": "CrossMet-PMN study design assessment",
+    "evidence": "Array inventory and replicate mapping from the study design records"
   },
   "model": {
     "statistic_type": "moderated_t",

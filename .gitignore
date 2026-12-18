@@ -21,12 +21,5 @@ dist/
 smoke_output/
 tmp/
 cache/
-R入口/
-6F_乳腺癌接入/
-7_发行准备/
-工作区配置.json
-继承入口.tsv
-进展总结.md
-方法依据.md
 AGENTS.md
 tests/references/

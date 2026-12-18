@@ -41,7 +41,7 @@ def key(r):return r['scenario'],r['method'],r['candidate_id']
 def load_results(root):
     root=Path(root).resolve()
     run=json.loads((root/'run.json').read_text(encoding='utf-8'))
-    if run.get('status')!='complete' or run.get('schema_version') not in ('6A.1','6D.1'):raise ValueError('report requires complete schema 6A.1 results')
+    if run.get('status')!='complete' or run.get('schema_version') not in ('6A.1','6D.1'):raise ValueError('report requires complete results (schema 6A.1 or 6D.1)')
     from .scoring import SCENARIOS, METHODS
     standard=run['schema_version']=='6D.1'
     if standard:
@@ -203,14 +203,15 @@ def make_figures(out,sc,rows,ev,serial):
     plt.rcParams.update({'font.size':10,'svg.fonttype':'none','axes.spines.top':False,'axes.spines.right':False})
     primary='source_D' if rows[0]['family'] in ('PA1','LOCAL_source') else 'D1'
     chosen=sorted([r for r in rows if r['method']==primary and float(r['w20_eligible'])>0],key=lambda r:(float(r['rank_eligible']),r['candidate_id']))
+    caption=rows[0]["study"]+" · "+rows[0]["target"]
     specs=[]
     for start in range(0,len(chosen),25):
         page=chosen[start:start+25]
-        specs.append(dict(kind='components',title=sc+' · '+primary+' · extracellular Top20 (including ties)',rows=page))
-    if ev:specs.append(dict(kind='recovery',title=sc+' · extracellular candidate budgets',rows=[e for e in ev if e['scenario']==sc and e['track']=='E1_E2']))
+        specs.append(dict(kind='components',title=caption+' · '+primary+' · extracellular Top20 (including ties)',rows=page))
+    if ev:specs.append(dict(kind='recovery',title=caption+' · extracellular candidate budgets',rows=[e for e in ev if e['scenario']==sc and e['track']=='E1_E2']))
     for gene in FIXED:
         rr=[r for r in rows if r['gene']==gene]
-        if rr:specs.append(dict(kind='fixed',title=sc+' · '+gene+' · candidate ranks (lower is earlier)',rows=rr))
+        if rr:specs.append(dict(kind='fixed',title=caption+' · '+gene+' · candidate ranks (lower is earlier)',rows=rr))
     charts=[]
     for i,s in enumerate(specs):
         name=f's{serial}_fig{i+1}';rr=s['rows'];kind=s['kind'];fig,ax=plt.subplots(figsize=(10,max(3,len(rr)*.23 if kind=='components' else 4.5)),layout='constrained')
@@ -222,7 +223,7 @@ def make_figures(out,sc,rows,ev,serial):
                 vv=[c[j]['value'] for c in cc];display='P' if primary=='source_D' and part=='D' else part
                 ax.barh(labels,vv,left=bottom,label=display,color=color);bottom=[a+b for a,b in zip(bottom,vv)]
                 traces.append({'type':'bar','orientation':'h','name':display,'y':labels,'x':vv,'marker':{'color':color}})
-            ax.invert_yaxis();ax.legend();ax.set_xlabel('Arithmetic contribution; not causal attribution')
+            ax.invert_yaxis();ax.legend();ax.set_xlabel('Contribution to the ranking score')
         elif kind=='recovery':
             for mi,m in enumerate(dict.fromkeys(r['method'] for r in rr)):
                 ee=sorted([r for r in rr if r['method']==m],key=lambda r:int(r['budget']))
@@ -296,8 +297,8 @@ def build_report(results,out,context=None):
         js(out/'data/meta.js','meta',meta)
         env=Environment(loader=FileSystemLoader(ASSETS),autoescape=select_autoescape(['html']))
         template=env.get_template('shell.html')
-        (out/'index.html').write_text(template.render(title='CrossMet-PMN',initial_scene='',report_schema=state['report_schema']),encoding='utf-8')
-        for sc in scenes:(out/sc['page']).write_text(template.render(title='CrossMet-PMN · '+sc['study']+' · '+sc['target'],initial_scene=sc['id'],report_schema=state['report_schema']),encoding='utf-8')
+        (out/'index.html').write_text(template.render(title='CrossMet-PMN',initial_scene='',package_version=__version__),encoding='utf-8')
+        for sc in scenes:(out/sc['page']).write_text(template.render(title='CrossMet-PMN · '+sc['study']+' · '+sc['target'],initial_scene=sc['id'],package_version=__version__),encoding='utf-8')
         state.update(status='complete',ranking_rows=len(ranks),dossiers=len(dossiers),evaluation_rows=len(ev),context_rows=len(ctx['records']),evidence_rows=len(facts),scene_pages=len(scenes),entry='index.html')
         write_json(out/'report.json',state)
         return state
@@ -311,17 +312,35 @@ def build_report(results,out,context=None):
 
 def collection_index(root):
     """Build a local entry for already completed child reports; no scientific aggregation."""
-    from html import escape
     root=Path(root)
-    cases=('crc41258','pdac62452-main','op1-gse6988')
-    titles={'crc41258':('CRC','GSE41258','Lung · Liver','D1 / source_D / S+K'),
-            'pdac62452-main':('PDAC','GSE62452','Liver · Lung','Source-only · 7 fixed methods'),
-            'op1-gse6988':('CRC external','GSE6988','Liver','13 fixed methods · complete ties')}
+    cases={
+        'crc41258': ('CRC','GSE41258','Lung · Liver','Primary and lesion expression'),
+        'pdac62452-main': ('PDAC','GSE62452','Liver · Lung','Source ranking'),
+        'op1-gse6988': ('CRC','GSE6988','Liver','13 methods, including ties'),
+    }
+    if (root/'reports').is_dir():
+        cases=dict(zip(('reports/'+k for k in ('frozen_crc41258','frozen_pa1_main','frozen_op1_gse6988')),cases.values()))
+        cases.update({
+            'reports/raw_crc_rma':('CRC','GSE41258','Lung · Liver','CEL/RMA · Joint and source rankings'),
+            'reports/raw_pdac_rma':('PDAC','GSE62452','Lung · Liver','CEL/RMA · Source ranking'),
+            'reports/raw_brca_specimen':('Breast cancer','GSE42568','Lung','CEL/RMA · Specimen-level exploration'),
+        })
+    assets=next(iter(cases))+'/assets'
     cards=[]
-    for case in cases:
+    for case,(cancer,study,organs,methods) in cases.items():
         r=json.loads((root/case/'report.json').read_text(encoding='utf-8'))
-        if r['status']!='complete':raise ValueError('incomplete child report')
-        cancer,study,organs,methods=titles[case]
-        cards.append(f'<article class="panel study-card"><div class="kicker">{cancer}</div><h2>{study}</h2><p>{organs}</p><p>{methods}</p><div class="quality-row"><span class="pill">{r["ranking_rows"]:,} ranking records / 排名记录</span><span class="pill">{r["dossiers"]:,} dossiers / 档案</span></div><p class="muted">Processed inputs · frozen methods<br>处理后输入 · 冻结方法</p><div class="card-links"><a href="{case}/index.html">Open report / 打开报告 →</a></div></article>')
-    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CrossMet-PMN · Study reports</title><link rel="stylesheet" href="crc41258/assets/style.css"></head><body><header class="topbar"><span class="brand"><img src="crc41258/assets/logo.svg" alt="" style="width:36px;height:36px;margin-right:10px">CrossMet–PMN</span><span class="toptools offline">Offline / 离线</span></header><main style="max-width:1220px;margin:72px auto 0"><div class="kicker">CANDIDATE PRIORITISATION & EVIDENCE AUDIT</div><h1>Study reports / 研究报告</h1><p class="description" style="margin-bottom:32px">Explore frozen candidate rankings and trace the evidence behind each result.<br>浏览候选排序，核对每项结果背后的证据。</p><div class="cards">'+''.join(cards)+'</div><div class="notice">Local review only; redistribution conditions remain unresolved. / 仅供本地核查，再分发条件尚未解决。<br>These reports do not establish PMN causality. / 这些报告不能证明PMN因果机制。<br>The same 222 historical context records are repeated for portability, not counted as additional studies. / 各报告重复携带同一组222条历史背景以便独立查阅，不增加研究数量。</div></main></body></html>'
+        if r['status']!='complete' or not (root/case/'index.html').is_file():
+            raise ValueError('Missing or incomplete report: '+case)
+        cards.append(f"""<article class="panel study-card"><div class="kicker">{cancer} · {organs}</div>
+        <h2>{study}</h2><p>{methods}</p><p>{r["ranking_rows"]:,} ranking records · {r["dossiers"]:,} dossiers</p>
+        <div class="card-links"><a href="{case}/index.html">Open report / 打开报告 →</a></div></article>""")
+    split='<h2 style="margin-top:32px">CEL/RMA expression data / 芯片数据重新拟合</h2><div class="cards">'+''.join(cards[3:])+'</div>' if len(cards)>3 else ''
+    html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CrossMet-PMN · Study reports</title><link rel="stylesheet" href="{assets}/style.css">
+    <style>body{{display:block;height:auto;overflow:auto}}main{{padding:24px;max-width:1220px;margin:auto}}.cards{{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}}article a{{text-decoration:underline}}</style>
+    </head><body><main><div class="kicker">CrossMet-PMN {__version__} · Offline / 离线</div>
+    <h1>Study reports / 研究报告</h1><p>Choose a study, then select the organ to explore the rankings and evidence.<br>选择研究和靶器官，查看候选排序与证据。</p>
+    <h2>Primary study examples / 论文分析示例</h2><div class="cards">{''.join(cards[:3])}</div>{split}
+    </main></body></html>"""
     (root/'index.html').write_text(html,encoding='utf-8')

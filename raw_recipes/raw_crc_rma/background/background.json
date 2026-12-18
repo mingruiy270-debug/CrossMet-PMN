@@ -12,7 +12,7 @@
   "labels": "labels.tsv",
   "identity_limit": "fixed C1 source design",
   "redistribution_status": "local_only",
-  "source": "existing admitted 6A components; no new resource query",
+  "source": "Source and organ components from the author-processed study example",
   "source_donors": {
     "fibroblast": 11,
     "malignant_epithelial": 22

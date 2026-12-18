@@ -1,19 +1,19 @@
 # Result identities and evidence limits
 
-Choose the example by the biological task and the expression input. The software version is 0.7.0. For a given study, a supplied expression checkpoint and a fresh CEL fit have different input provenance.
+Choose the example by the biological task and the expression input. The six examples use the same ranking rules in versions 0.7.0 and 0.7.1. For a given study, a fresh CEL fit records its own preprocessing and expression model.
 
 | Identity | Ranking rows / dossiers | Meaning |
 |---|---:|---|
-| frozen_crc41258 |75,012 /69| Author-processed research input, not new CEL/RMA |
-| frozen_pa1_main |257,026 /174| Frozen source task with applicable PD1 labels |
-| frozen_op1_gse6988 |117,715 /876| Available-moderated external expression; complete ties retained |
-| raw_crc_rma |75,012 /70| Separate actual refit; default labels absent |
-| raw_pdac_rma |257,026 /174| Separate refit; no automatic frozen PA1 conclusions |
+| frozen_crc41258 |75,012 /69| Author-processed colorectal expression data |
+| frozen_pa1_main |257,026 /174| Pancreatic source ranking with PD1 labels |
+| frozen_op1_gse6988 |117,715 /876| External liver cohort with moderated t statistics and full boundary ties |
+| raw_crc_rma |75,012 /70| CRC RMA statistics without evaluation labels |
+| raw_pdac_rma |257,026 /174| PDAC RMA statistics without evaluation labels |
 | raw_brca_specimen |86,730 /93| Specimen exploration; no formal donor inference or labels |
 
-The three frozen examples total 449,753 rankings and 1,119 dossiers; repeated runs/methods do not add studies. The [example catalogue](../catalog.tsv) gives each input path, task, reference set, expected counts and command. Output paths are relative to the directory where the command runs.
+The first three examples produce 449,753 ranking records and 1,119 dossiers across three studies. The [example catalogue](../catalog.tsv) gives each input path, task, reference set, expected counts and command. Output paths are relative to the directory where the command runs.
 
-Identity fields include case_id, input_layer, schema_version, profile, references and admission/provenance. A refit receipt records an upstream fit; prepare does not independently reexecute that fit. Scientific inference is separate from candidate scores and eligibility.
+Use `run.json` to identify the study, expression source, input format and reference sets. The `prepare` command reads existing model results. Scientific inference is separate from candidate scores and eligibility.
 
 ## Receiver selection and binding evidence
 
@@ -27,11 +27,11 @@ A unit can be an individual receptor or a required complex. For a complex, the l
 | GDF15 with GFRAL and RET | GDF15 binds GFRAL. RET is required for signalling. | The GDF15 model uses GFRAL/RET as one required unit. Standalone GFRAL and RET entries are excluded to count the system once. |
 | GDF15 with ERBB2 | The evidence cited for the GFRAL/RET system does not establish whether GDF15 binds ERBB2. | ERBB2 was excluded by the GDF15-specific restriction to the characterised system. |
 
-**Reading the frozen records.** For biological interpretation, use [Table S1d](../supporting_results/receiver_adjudications.tsv). The supplied source snapshots retain the original row-level field `direct_binding_verified`. On the standalone GDF15–GFRAL row it reads `False`; the accepted GFRAL/RET unit reads `True`. The experimental binding target in both rows is GFRAL. Read these values together with `action` and `evidence_basis`. A removed standalone unit is not a negative binding assay. For GSE41258 lung, the joint MXRA5 score is 0.7633 at both bounds. MXRA5 ranks 55th overall and 53rd among eligible candidates (E2), outside the first 20. GDF15 qualifies as E1 and its lung receiver contribution is zero.
+**Reading receptor records.** For biological interpretation, use [Table S1d](../supporting_results/receiver_adjudications.tsv). The supplied source snapshots retain the original row-level field `direct_binding_verified`. On the standalone GDF15–GFRAL row it reads `False`; the accepted GFRAL/RET unit reads `True`. The experimental binding target in both rows is GFRAL. Read these values together with `action` and `evidence_basis`. A removed standalone unit is not a negative binding assay. For GSE41258 lung, the joint MXRA5 score is 0.7633 at both bounds. MXRA5 ranks 55th overall and 53rd among eligible candidates (E2), outside the first 20. GDF15 qualifies as E1 and its lung receiver contribution is zero.
 
 ## Evidence and reproducibility
 
-Computed facts, rules, selected curated assertions and unreviewed evidence differ. A score bound is conditional on missing evidence under the frozen calculation, not a confidence interval or guarantee of rank after a future resource update. E1/E2 is not a causal label. Labels absent, known-empty labels and zero hits are different.
+Each dossier separates computed values, eligibility rules and curated evidence. Score bounds describe how missing measurements affect the score. E1 and E2 indicate shortlist eligibility. Recovery requires a reference set with at least one known positive.
 
 The CLI recomputes scores and shortlist metrics for the supplied processed inputs. The supporting tables provide the recorded simulation, resource-sensitivity, LCM and recurrence results with their units and source locators.
 

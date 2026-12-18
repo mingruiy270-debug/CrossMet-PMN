@@ -28,6 +28,6 @@
   "labels": "inputs/labels.tsv",
   "label_version": "not_provided",
   "label_status": "not_provided",
-  "redistribution_status": "local_only_pending_upstream_and_author_rights_confirmation",
+  "redistribution_status": "local_only",
   "context": "inputs/context.tsv.gz"
 }

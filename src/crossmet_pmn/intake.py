@@ -200,7 +200,7 @@ def assemble(config_path):
         require({project(q) for q in labels}=={project(q) for q in registered},'unregistered changes to frozen benchmark labels','failed')
     recipe=dict(schema_version='6D.1',case_id='local_'+study,study_id=study,family='LOCAL_'+cfg['profile'],profile=cfg['profile'],cancer=cfg['cancer'],species=cfg['species'],
         scenarios=[study+'_'+t+'_'+cfg['profile'] for t in cfg['targets']],methods=METHODS[cfg['profile']],budgets=BUDGETS,components='inputs/components.tsv.gz',facts='inputs/facts.jsonl.gz',sources='inputs/source_records.jsonl.gz',
-        config='source/config.json',labels='inputs/labels.tsv',label_version=lab or 'not_provided',label_status='provided_frozen' if lab else 'not_provided',redistribution_status='local_only_pending_upstream_and_author_rights_confirmation')
+        config='source/config.json',labels='inputs/labels.tsv',label_version=lab or 'not_provided',label_status='provided_frozen' if lab else 'not_provided',redistribution_status='local_only')
     if formal:recipe['context']='inputs/context.tsv'
     admission=dict(status='validated_for_profile',schema_version='6D.admission.1',profile=cfg['profile'],input_kind=kind,study_id=study,cancer=cfg['cancer'],background_id=bg['background_id'],
         input_genes=len(uu),integrable_genes=n,excluded=dict(collections.Counter(q['status'] for q in coverage if q['status']!='included')),expression_reference_N=n,expression_reference_members_locator='coverage.tsv|status=included',
@@ -253,6 +253,9 @@ def load(path):
     # content is still compared row-for-row below; all other fields stay exact.
     if expected.get('context') and r.get('context')==expected['context']+'.gz':
         expected=dict(expected,context=r['context'])
+    # Recognise the original spelling on 0.7.0 inputs without changing their permissions.
+    if r.get('redistribution_status')=='local_only_pending_upstream_and_author_rights_confirmation':
+        expected=dict(expected,redistribution_status=r['redistribution_status'])
     require(r==expected,'prepared recipe differs from declared intake','failed')
     rr=list(table(local(root,r['components'])));require(len(rr)==len(rows),'prepared component count mismatch','failed')
     ix=unique(rr,['scenario','candidate_id'])

@@ -1,4 +1,4 @@
-"""Controlled fixtures. Executed against an installed wheel, outside the scientific workspace."""
+"""Check input and output constraints on temporary copies of the examples."""
 import unittest,tempfile,shutil,json,os,csv,gzip
 from pathlib import Path
 from unittest.mock import patch

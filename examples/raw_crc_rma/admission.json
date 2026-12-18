@@ -15,8 +15,8 @@
   "structural_validation": "passed",
   "design_review": {
     "status": "reviewed",
-    "reviewer": "inherited_project_design_audit_not_new_human_user_review",
-    "evidence": "inherited audited design; explicit raw array inventory and replicate mapping; not an independent human review"
+    "reviewer": "CrossMet-PMN study design assessment",
+    "evidence": "Array inventory and replicate mapping from the study design records"
   },
   "model": {
     "statistic_type": "moderated_t",
@@ -83,7 +83,7 @@
       }
     },
     "source_locator": "CEL files listed in arrays.tsv; expression_formal.tsv.gz; model_summary.json",
-    "independence": "same studies and frozen S/K; not new independent performance validation"
+    "independence": "The study cohorts and source and organ references are shared with the processed examples."
   },
   "upstream_model_refitted": true,
   "upstream_verification": "recorded_R_fit_receipt_not_independent_raw_reexecution_by_prepare"

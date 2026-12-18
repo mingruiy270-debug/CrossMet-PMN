@@ -21,7 +21,7 @@ def run(recipe_path,out):
         state.update(profile=recipe['profile'],cancer=recipe['cancer'],label_version=recipe['label_version'],label_status=recipe['label_status'],admission=json.loads((bundle/'admission.json').read_text(encoding='utf8')),input_layer='admitted_processed_'+json.loads((bundle/'admission.json').read_text(encoding='utf8'))['input_kind'])
     if state.get('admission',{}).get('upstream_model_refitted'):
         state['input_layer']='GEO_CEL_fixed_RMA_R_fitted_statistics'
-        state['limitations']=[v for v in state['limitations'] if v!='processed_inputs_not_raw_reconstruction']+['new_raw_preprocessing_does_not_replace_legacy_results']
+        state['limitations']=[v for v in state['limitations'] if v!='processed_inputs_not_raw_reconstruction']+['ranking_depends_on_preprocessing']
     if recipe.get('analysis_scope'):
         from .specimen import SCOPE
         state.update(SCOPE);state['limitations']+=['unverified_specimen_independence_may_affect_ranking','formal_inference_withheld']
@@ -59,9 +59,9 @@ def audit_inherited(inp,out):
     write_table(out,rr);return dict(status='imported_format_validated',rows=len(rr),source_verified=False)
 
 def main(argv=None):
-    ap=argparse.ArgumentParser(prog='crossmet',description='Candidate prioritisation and evidence audit. Scores are not PMN probabilities. Frozen examples and new CEL/RMA runs have distinct result identities.')
+    ap=argparse.ArgumentParser(prog='crossmet',description='Rank extracellular candidates and inspect the evidence for each gene.')
     ap.add_argument('--version',action='version',version=__version__);sub=ap.add_subparsers(dest='command',required=True)
-    descriptions={'validate': 'Check a declared input contract without scoring', 'run': 'Score admitted components and export evidence; labels do not affect ranking', 'audit-inherited': 'Import and format-check results; does not verify source tables', 'report': 'Browse completed results offline without recomputing scores', 'prepare': 'Join supported local inputs and fixed background; no ranking', 'inspect': 'Inspect GEO metadata and unresolved design; no expression fitting', 'fetch': 'Download only files declared in a supported fixed CEL recipe', 'doctor': 'Check R and required packages without installing them', 'fit-expression': 'Fit a supported fixed CEL recipe; keep new RMA results separate'}
+    descriptions={'validate': 'Check a declared input contract without scoring', 'run': 'Rank candidates and export evidence for a validated recipe', 'audit-inherited': 'Import and format-check results; does not verify source tables', 'report': 'Browse completed results offline without recomputing scores', 'prepare': 'Join supported local inputs and fixed background; no ranking', 'inspect': 'Inspect GEO metadata and unresolved design; no expression fitting', 'fetch': 'Download only files declared in a supported fixed CEL recipe', 'doctor': 'Check R and required packages without installing them', 'fit-expression': 'Fit an expression model from the specified CEL files'}
     for name in ('validate','run'):
         p=sub.add_parser(name,help=descriptions[name],description=descriptions[name]);p.add_argument('--recipe',required=True)
         if name=='run':

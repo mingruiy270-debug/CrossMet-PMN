@@ -12,7 +12,7 @@
   "labels": "labels.tsv",
   "identity_limit": "putative malignant identity; source data GSE155698; 14 malignant/9 fibroblast donors",
   "redistribution_status": "local_only",
-  "source": "existing admitted 6A components; no new resource query",
+  "source": "Source and organ components from the author-processed study example",
   "source_donors": {
     "fibroblast": 9,
     "putative_malignant_epithelial": 14

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite CrossMet-PMN v0.7.0 and the original data and resource providers used in your analysis."
+message: "Please cite CrossMet-PMN v0.7.1 and the original data and resource providers used in your analysis."
 title: "CrossMet-PMN: interpretable evidence integration and auditing for extracellular candidate prioritisation in metastatic organ contexts"
 type: software
-version: "0.7.0"
-date-released: 2026-09-19
+version: "0.7.1"
+date-released: 2026-12-18
 repository-code: "https://github.com/mingruiy270-debug/CrossMet-PMN"
-url: "https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.0"
+url: "https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.1"
 authors:
   - name: "CrossMet-PMN"
 license: MIT

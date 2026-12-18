@@ -1,12 +1,19 @@
 # Changelog
 
-## Documentation accompanying the accepted paper
+## 0.7.1 — 2026-12-18
 
-The default branch provides direct installation and report links, the paper’s resource provenance (Table S1a), and the distinction between binding evidence and receiver scoring decisions (Table S1d). The software and numerical examples correspond to v0.7.0.
+- Enabled standalone wheel installation with the example archive and its dependency constraints.
+- Updated the offline reports and documentation. The evaluation table distinguishes an empty reference set from a measured zero.
+- Included the breast array annotation package and edgeR in the R dependency installer.
+- Kept the 0.7.0 scoring algorithms, inputs and numerical results.
+
+## Study resources
+
+The repository provides direct installation and report links, the paper’s resource provenance (Table S1a), and the distinction between binding evidence and receiver scoring decisions (Table S1d). The software and numerical examples correspond to v0.7.0.
 
 ## 0.7.0 — 2026-09-19
 
 - Introduced the Python 3.12 command line, offline reports and R workflows for three fixed CEL studies.
 - Added six examples covering processed research inputs and previously fitted expression statistics.
 - Documented the joint and source rankings, extracellular eligibility, missing-evidence bounds, ties and support-set coverage.
-- Kept the earlier RRA approach in the `review-v1.*` history. See [migration](docs/migration.md).
+- See [migration](docs/migration.md) for the earlier RRA workflow.

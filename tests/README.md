@@ -1,5 +1,5 @@
-# Local software tests
+# Check an installation
 
-Install the built wheel first. Run python tests/smoke.py --examples examples --out smoke_output. --report additionally renders one real CRC report. It needs report extras; it does not download GEO or fit R models. Hand-defined tie assertions and controlled mutations are software fixtures, not biological cohorts.
+From the repository or extracted examples directory, use the Python interpreter in the installed environment. Run `python tests/smoke.py --examples examples --out smoke_output`. Add `--report` to render the CRC report. Choose a new output directory for each run.
 
-The optional full contract suite uses CROSSMET_TEST_EXAMPLES pointing at examples and CROSSMET_TEST_REPORT at a new JSON output; run python tests/test_contract.py. Set TMP/TEMP/TMPDIR to your own writable location. Scientific answer tables used for release regression are held outside normal input bundles, not read by run.
+For the input validation tests, set `CROSSMET_TEST_EXAMPLES` to the absolute path of `examples/` and `CROSSMET_TEST_REPORT` to a writable JSON file path. Then run `python tests/test_contract.py`. These tests use temporary copies of the examples and run offline.

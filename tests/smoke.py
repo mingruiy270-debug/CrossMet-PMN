@@ -1,4 +1,4 @@
-"""Portable installed-package smoke check; no GEO, R fitting or private inputs."""
+"""Check an installed package using a supplied example."""
 from pathlib import Path
 import argparse,subprocess,sys,json,gzip,csv
 def main():
@@ -7,7 +7,8 @@ def main():
  if out.exists() and any(out.iterdir()):raise ValueError('test output must be new/empty')
  out.mkdir(parents=True,exist_ok=True)
  import crossmet_pmn
- assert crossmet_pmn.__version__=='0.7.0'
+ from importlib.metadata import version
+ assert crossmet_pmn.__version__==version('crossmet-pmn')
  from crossmet_pmn.external import weight
  assert abs(weight((1,3),2)-2/3)<1e-15 and weight(None,20)==0
  def cli(*args,code=0):
@@ -20,6 +21,6 @@ def main():
  cli('run','--recipe',recipe,'--out',out/'crc',code=2)
  r=cli('doctor','--rscript',out/'does-not-exist',code=2);assert not (out/'does-not-exist').exists()
  if a.report:cli('report','--results',out/'crc','--out',out/'report')
- (out/'smoke.json').write_text(json.dumps({'status':'passed','version':crossmet_pmn.__version__,'report_tested':a.report,'scope':'software smoke,not new biological validation'},indent=2),encoding='utf8')
+ (out/'smoke.json').write_text(json.dumps({'status':'passed','version':crossmet_pmn.__version__,'report_tested':a.report,'scope':'installation and example run'},indent=2),encoding='utf8')
  print('Smoke passed')
 if __name__=='__main__':main()

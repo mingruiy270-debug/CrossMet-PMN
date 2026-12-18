@@ -1,20 +1,20 @@
 # CrossMet-PMN
 
-**Candidate prioritisation and evidence audit · v0.7.0 · Python 3.12**
+**Candidate prioritisation and evidence audit · v0.7.1 · Python 3.12**
 
-[Download v0.7.0](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.0) · [Study results](supporting_results/README.md) · [Receiver decisions](supporting_results/receiver_adjudications.tsv) · [Citation](CITATION.cff)
+[Download v0.7.1](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.1) · [Study results](supporting_results/README.md) · [Receiver decisions](supporting_results/receiver_adjudications.tsv) · [Citation](CITATION.cff)
 
 CrossMet-PMN ranks genes encoding potential extracellular source proteins for a specified cancer and target organ. The joint ranking combines primary and lesion expression with source-cell and receptor evidence. The source ranking uses the primary contrast alone for its expression component and can also be used when lesion data are unavailable. Each dossier shows the component scores, receptor assumptions and source records.
 
 ## Paper and software
 
-**CrossMet-PMN: interpretable evidence integration and auditing for extracellular candidate prioritisation in metastatic organ contexts** has been accepted by *BioData Mining*. The paper uses v0.7.0. The default branch includes the updated interpretation of receptor evidence and the resource and scoring tables supplied with the accepted paper. The earlier `review-v1.*` tags describe a separate [RRA workflow](docs/migration.md).
+**CrossMet-PMN: interpretable evidence integration and auditing for extracellular candidate prioritisation in metastatic organ contexts** has been accepted by *BioData Mining*. The paper used [v0.7.0](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.0). Version 0.7.1 uses the same scoring rules and numerical inputs. It includes the receptor decisions and resource descriptions from the accepted paper, updated offline reports and an expanded R dependency installer.
 
-**Browse without installing.** Download [the offline reports](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.0/crossmet_pmn-0.7.0-reports.zip), extract the entire ZIP and open `index.html`. Search for MXRA5 in the CRC lung example. Its 14 receptor units include AGER and AXL as network predictions. The lung measurements enter the score, while the cited study left binding to both receptors untested. See [Table S1d and the scoring rule](docs/result-identities.md#receiver-selection-and-binding-evidence).
+**Browse without installing.** Download [the offline reports](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.1/crossmet_pmn-0.7.1-reports.zip), extract the entire ZIP and open `index.html`. Search for MXRA5 in the CRC lung example. Its 14 receptor units include AGER and AXL as network predictions. The lung measurements enter the score, while the cited study left binding to both receptors untested. See [Table S1d and the scoring rule](docs/result-identities.md#receiver-selection-and-binding-evidence).
 
 ## Install
 
-Use Python 3.12. [Download the repository ZIP](https://github.com/mingruiy270-debug/CrossMet-PMN/archive/refs/heads/main.zip) or clone the repository. It includes the six example inputs, installation constraints and tests. Run the commands from the directory containing `pyproject.toml`.
+Use Python 3.12. On Windows, check `python --version` before creating the environment. If your default version differs, use `py -3.12 -m venv .venv` instead. [Download the repository ZIP](https://github.com/mingruiy270-debug/CrossMet-PMN/archive/refs/heads/main.zip) or clone the repository. It includes the six example inputs, installation constraints and tests. Run the commands from the directory containing `pyproject.toml`.
 
 ```sh
 git clone https://github.com/mingruiy270-debug/CrossMet-PMN.git
@@ -45,7 +45,24 @@ python3.12 -m venv .venv
 
 Open `reports/crc/index.html` locally. Keep the report directory intact when moving it. Use a fresh output directory for every run. The core installation (`.` without the report extra) uses only the Python standard library. Dependency installation can require internet access. Scoring and browsing the saved reports work offline.
 
-**Using the released wheel.** Download the [wheel](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.0/crossmet_pmn-0.7.0-py3-none-any.whl) into `dist/` and replace `".[report]"` in the install command with `"./dist/crossmet_pmn-0.7.0-py3-none-any.whl[report]"`. For a standalone wheel installation, extract [the examples](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.0/crossmet_pmn-0.7.0-examples.zip) into the working directory and omit `-c docs/constraints.txt` if you have not downloaded the repository. The pinned dependencies are available in [docs/constraints.txt](docs/constraints.txt).
+### Install from the wheel instead of source
+ Download the [wheel](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.1/crossmet_pmn-0.7.1-py3-none-any.whl) and the [example ZIP](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.1/crossmet_pmn-0.7.1-examples.zip). Extract the ZIP and put the wheel in the directory containing `examples/` and `docs/`. Open a terminal there and use the commands for your system.
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+& ./.venv/Scripts/python.exe -m pip install -c docs/constraints.txt "./crossmet_pmn-0.7.1-py3-none-any.whl[report]"
+```
+
+**Linux**
+
+```sh
+python3.12 -m venv .venv
+./.venv/bin/python -m pip install -c docs/constraints.txt "./crossmet_pmn-0.7.1-py3-none-any.whl[report]"
+```
+
+Continue with `--version`, `validate`, `run` and `report` in the platform instructions above. The wheel and Python source distribution contain the program. The example ZIP supplies the data, raw recipes and [dependency constraints](docs/constraints.txt).
 
 ## Choose an example
 
@@ -54,13 +71,13 @@ Open `reports/crc/index.html` locally. Keep the report directory intact when mov
 | frozen_crc41258 | GSE41258 author-processed CRC, lung and liver (D1, source_D, S+K) |75,012 /69|
 | frozen_pa1_main | GSE62452 PDAC source ranking, seven methods |257,026 /174|
 | frozen_op1_gse6988 | GSE6988 CRC liver, 13 methods with moderated statistics |117,715 /876|
-| raw_crc_rma | Checkpoint derived from a recorded CRC CEL/RMA fit |75,012 /70|
-| raw_pdac_rma | Checkpoint derived from a recorded PDAC CEL/RMA fit |257,026 /174|
+| raw_crc_rma | CRC expression statistics from CEL/RMA |75,012 /70|
+| raw_pdac_rma | PDAC expression statistics from CEL/RMA |257,026 /174|
 | raw_brca_specimen | GSE42568 breast specimens, GSE176078 source and fixed CRC lung background |86,730 /93|
 
 The three processed-input examples produce 449,753 ranking records, 1,119 candidate dossiers and 264 evaluation records. In the external CRC–liver comparison at 20 eligible candidates, the source ranking retrieved TIMP1 and VEGFA in GSE6988. The joint and source-plus-knowledge rankings each retrieved TIMP1. In GSE14297 all three retrieved TIMP1, whose discovery also used that cohort. [The recorded comparisons](supporting_results/README.md) cover both cohorts.
 
-The three CEL-derived examples start from previously fitted expression statistics. To fit expression from raw arrays, use a supported recipe in `raw_recipes/`. The original preparation flags on the CEL checkpoints are explained in the [distribution notes](THIRD_PARTY.md#included-derivatives-and-provenance). The breast example uses 121 specimens with uncertain donor independence. Of 19,977 fitted genes, 12,390 enter the fixed lung background and 7,587 fall outside it. Among the included genes, 465 lack source measurements.
+The three CEL-derived examples start from previously fitted expression statistics. To fit expression from raw arrays, use a supported recipe in `raw_recipes/`. The breast example uses 121 specimens with uncertain donor independence. Of 19,977 fitted genes, 12,390 enter the fixed lung background and 7,587 fall outside it. Among the included genes, 465 lack source measurements.
 
 See [catalogue](catalog.tsv), [CRC tutorial](docs/tutorial-crc.md), [PDAC tutorial](docs/tutorial-pdac.md), [raw CEL guide](docs/raw-expression.md), [BRCA scope](docs/brca.md), [input contract](docs/input-contract.md), and [result identities](docs/result-identities.md).
 
@@ -72,7 +89,7 @@ See [catalogue](catalog.tsv), [CRC tutorial](docs/tutorial-crc.md), [PDAC tutori
 
 ## Commands and support
 
-Use `inspect` to check GEO metadata and `prepare` to connect local expression statistics to a fixed background. Run `validate` before scoring with `run`. The `report` command reads existing results. Use `audit-inherited` for format validation. For the three supported CEL studies, `doctor` checks R dependencies, `fetch` retrieves the specified files and `fit-expression` fits the expression models. See `python -m crossmet_pmn <command> --help`.
+Use `inspect` to check GEO metadata and `prepare` to connect local expression statistics to a fixed background. Run `validate` before scoring with `run`. The `report` command reads existing results. Use `audit-inherited` for format validation. For the three supported CEL studies, `doctor` checks R dependencies, `fetch` retrieves the specified files and `fit-expression` fits the expression models. Use `--help` after any command to see its options.
 
 Processed-input scoring and reporting were tested with Python 3.12.10 on Windows and Python 3.12.3 on Ubuntu 24.04.3 (WSL2). Raw CEL fitting was tested on Windows with R 4.5.1 and Bioconductor 3.22. See [troubleshooting](docs/troubleshooting.md) or the [migration guide](docs/migration.md) for users of the RRA workflow.
 
@@ -80,4 +97,18 @@ Processed-input scoring and reporting were tested with Python 3.12.10 on Windows
 
 The [MIT licence](LICENSE) covers project code. The [third-party notices](THIRD_PARTY.md) and [redistribution register](redistribution.tsv) describe the terms for the supplied data, resources and reports. The examples use GTEx v8 and a dated HPA-derived input whose precise upstream release is unknown. Obtain underlying raw datasets from their source repositories.
 
-Use [CITATION.cff](CITATION.cff) for the software reference. To check the installation, run `python tests/smoke.py --examples examples --out smoke_output` with the virtual environment’s Python. [Test instructions](tests/README.md) describe the additional contract checks.
+Use [CITATION.cff](CITATION.cff) for the software reference. To verify the installation, use a fresh output directory and the same Python environment.
+
+**Windows PowerShell**
+
+```powershell
+& ./.venv/Scripts/python.exe tests/smoke.py --examples examples --out smoke_output --report
+```
+
+**Linux**
+
+```sh
+./.venv/bin/python tests/smoke.py --examples examples --out smoke_output --report
+```
+
+[More tests](tests/README.md) cover input validation and failure handling.

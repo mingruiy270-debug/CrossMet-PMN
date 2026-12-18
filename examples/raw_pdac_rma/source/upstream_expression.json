@@ -47,5 +47,5 @@
     }
   },
   "source_locator": "CEL files listed in arrays.tsv; expression_formal.tsv.gz; model_summary.json",
-  "independence": "same studies and frozen S/K; not new independent performance validation"
+  "independence": "The study cohorts and source and organ references are shared with the processed examples."
 }

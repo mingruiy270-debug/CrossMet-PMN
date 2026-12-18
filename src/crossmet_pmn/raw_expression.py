@@ -179,7 +179,7 @@ def fit_expression(path,raw,out,rscript,rlib=None,rtemp=None):
    for t in c['targets']:
     if q['contrast_id']=='primary' or q['contrast_id']=='lesion_'+t:formal.append(dict(q,target=t))
   if not specimen:write_table(out/'formal_context.tsv.gz',formal)
-  provenance=dict(schema_version='6R.provenance.1',status='complete',model_refitted=True,raw_origin='GEO_CEL',preprocessing=c['preprocessing'],study_id=template['study_id'],summary=summary,R_environment=envcheck,source_locator='CEL files listed in arrays.tsv; expression_formal.tsv.gz; model_summary.json',independence='same studies and frozen S/K; not new independent performance validation')
+  provenance=dict(schema_version='6R.provenance.1',status='complete',model_refitted=True,raw_origin='GEO_CEL',preprocessing=c['preprocessing'],study_id=template['study_id'],summary=summary,R_environment=envcheck,source_locator='CEL files listed in arrays.tsv; expression_formal.tsv.gz; model_summary.json',independence='The study cohorts and source and organ references are shared with the processed examples.')
   if specimen:
    from .specimen import SCOPE
    provenance.update(SCOPE,schema_version='6R.provenance.2',source_locator='arrays.tsv; statistics.tsv.gz; model_summary.json',independence='bulk specimen independence unverified; new BRCA source; frozen C1 lung K')

@@ -1,4 +1,5 @@
-include README.md CHANGELOG.md CITATION.cff LICENSE
+include README.md CHANGELOG.md CITATION.cff LICENSE THIRD_PARTY.md redistribution.tsv
+recursive-include licenses *.txt
 recursive-include docs *.md *.txt
 recursive-include src/crossmet_pmn *.py *.json *.html *.css *.js *.svg *.R *.txt *.md
 prune tests
@@ -9,6 +10,3 @@ prune supporting_results
 prune results
 prune reports
 prune .venv
-prune R入口
-prune 6F_乳腺癌接入
-prune 7_发行准备
