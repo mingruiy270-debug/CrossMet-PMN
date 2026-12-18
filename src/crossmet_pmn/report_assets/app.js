@@ -370,8 +370,62 @@ function limitation(s){
  if(meta.run.schema_version==='6D.1')return zh?'使用提供的表达统计量或分量及指定的来源和器官参考。':'The ranking uses the supplied expression statistics or components and the selected source and organ references.';
  return t(s.family==='PA1'?'pa1':s.family==='OP1'?'op1':'crc');
 }
-function sidebar(){const eyebrow=document.querySelector('.sidebar>.eyebrow');if(eyebrow)eyebrow.textContent=t('workspace');const badge=document.querySelector('.local-badge');if(badge)badge.textContent=t('localBadge');document.querySelectorAll('.rail-button').forEach(b=>{b.classList.toggle('active',b.dataset.value===state.view);const sm=b.querySelector('small');if(sm)sm.textContent=(state.lang==='zh'?{candidates:'候选',evaluation:'评价',sources:'来源'}:{candidates:'Explore',evaluation:'Evaluate',sources:'Sources'})[b.dataset.value];});document.documentElement.lang=state.lang==='zh'?'zh-CN':'en';$('#lang').textContent=state.lang==='en'?'中文':'EN';$('#side-note').textContent=t('local');$('#breadcrumb').textContent=scene()?scene().cancer+' / '+scene().study+' / '+scene().target:t('project');$('#studies').innerHTML='<div class="section-label">'+esc(t('studies'))+'</div>'+meta.scenes.map((s,i)=>((i===0||s.study!==meta.scenes[i-1].study)?'<div class="study-label">'+esc(s.study)+'</div>':'')+link(s.target,'scene',s.id,'study-link '+(s.id===state.scene?'active':''))).join('');$('#navigation').innerHTML=['overview','candidates','evaluation','context','sources'].map((k,i)=>link(['◫','≡','▥','◇','↗'][i]+'  '+t(k),'view',k,'nav-link '+(state.view===k?'active':''))).join('');}
-function home(){return header(t('project'),t('subtitle'),'CROSSMET–PMN')+'<div class="cards">'+meta.scenes.map(s=>'<article class="panel study-card"><div class="kicker">'+esc(s.cancer)+' · '+esc(s.target)+'</div><h2>'+esc(s.study)+'</h2><p>'+esc(limitation(s))+'</p><div class="quality-row">'+pill(s.n_candidates.toLocaleString()+' '+t('candidatesN'))+pill(s.methods.length+' '+t('methodsN'))+'</div><div class="card-links">'+link(t('open'),'scene',s.id)+'</div></article>').join('')+'</div><div class="notice">'+esc(t('local'))+'</div>';}
+function sidebar(){
+ const zh=state.lang==='zh';
+ $('#offline-text').textContent=zh?'离线':'Offline';
+ $('.side-subtitle').textContent=zh?'候选因子优先排序与证据审计':'Candidate prioritisation & evidence audit';
+ for(const el of document.querySelectorAll('.rail-logo, .brand'))el.href='index.html'+(zh?'#lang=zh':'');
+ $('.sidebar>.eyebrow').textContent=t('workspace');
+ $('.local-badge').textContent=t('localBadge');
+ document.querySelectorAll('.rail-button').forEach(b=>{
+   b.classList.toggle('active',b.dataset.value===state.view);
+   const names=zh?{candidates:'候选',evaluation:'评价',sources:'来源'}:{candidates:'Explore',evaluation:'Evaluate',sources:'Sources'};
+   b.querySelector('small').textContent=names[b.dataset.value];
+ });
+ document.documentElement.lang=zh?'zh-CN':'en';
+ $('#lang').textContent=zh?'EN':'中文';
+ $('#lang').setAttribute('aria-label',zh?'Switch to English':'切换到中文');
+ $('#side-note').textContent=t('local');
+ const selected=scene();
+ $('#breadcrumb').textContent=selected?[selected.cancer,selected.study,targetName(selected.target)].join(' / '):t('project');
+ $('#studies').innerHTML='<div class="section-label">'+esc(t('studies'))+'</div>'+meta.scenes.map((s,i)=>{
+   const heading=i===0||s.study!==meta.scenes[i-1].study?'<div class="study-label">'+esc(s.study)+'</div>':'';
+   return heading+link(targetName(s.target),'scene',s.id,'study-link '+(s.id===state.scene?'active':''));
+ }).join('');
+ $('#navigation').innerHTML=['overview','candidates','evaluation','context','sources'].map((k,i)=>
+   link(['◫','≡','▥','◇','↗'][i]+'  '+t(k),'view',k,'nav-link '+(selected&&state.view===k?'active':''))).join('');
+}
+function targetName(organ){
+ return state.lang==='zh'?({Lung:'肺',Liver:'肝'}[organ]||organ):organ;
+}
+function home(){
+ const zh=state.lang==='zh';
+ const cards=meta.scenes.map(s=>`
+   <article class="study-card">
+     <div class="case-head">
+       <span class="study-tag" data-cancer="${esc(s.cancer)}">${esc(s.cancer)}</span>
+       <span class="case-organs">${esc(s.study)}</span>
+     </div>
+     <h3>${esc(targetName(s.target))}</h3>
+     <div class="case-foot">
+       <small>${esc(n(s.n_candidates))} ${zh?'个可测候选':'measured candidates'} · ${s.methods.length} ${zh?'种方法':'methods'}</small>
+       <button type="button" data-act="scene" data-value="${esc(s.id)}" aria-label="${zh?'查看候选':'Explore'} · ${esc(targetName(s.target))}">
+         ${zh?'查看候选':'Explore'}<svg class="home-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></svg>
+       </button>
+     </div>
+   </article>`).join('');
+ return `<div class="study-landing">
+   <div class="intro-banner"><img src="assets/logo.svg" alt="">
+     <div class="identity-copy"><h1 class="identity-name">CrossMet<span>-PMN</span></h1>
+       <p>${zh?'候选因子优先排序与证据审计':'Candidate prioritisation &amp; evidence audit'}</p>
+     </div>
+   </div>
+   <h2>${zh?'选择靶器官':'Select a target organ'}</h2>
+   <p>${esc(inputIdentity())}</p>
+   <div class="cards">${cards}</div>
+   <p class="study-note">${esc(limitation(meta.scenes[0]))}</p>
+ </div>`;
+}
 function fixedButtons(){return ['TIMP1','VEGFA','MXRA5','AHCY'].map(g=>currentRows.some(r=>r.gene===g)?link(g,'geneName',g):pill(g+' · '+t('notMeasured'))).join(' ');}
 function inputIdentity(){
  const zh=state.lang==='zh';

@@ -20,7 +20,14 @@ def main():
  run=json.loads((out/'crc/run.json').read_text(encoding='utf8'));assert run['ranking_rows']==75012 and run['dossiers']==69
  cli('run','--recipe',recipe,'--out',out/'crc',code=2)
  r=cli('doctor','--rscript',out/'does-not-exist',code=2);assert not (out/'does-not-exist').exists()
- if a.report:cli('report','--results',out/'crc','--out',out/'report')
+ if a.report:
+  cli('report','--results',out/'crc','--out',out/'report')
+  report=out/'report'
+  for asset in ('logo.svg','contours.svg','identity.css','collection.js'):
+   assert (report/'assets'/asset).is_file(),asset
+  for page in (report/'index.html', *report.glob('scene-*.html')):
+   html=page.read_text(encoding='utf8')
+   assert 'href="assets/logo.svg"' in html and 'href="assets/identity.css"' in html,page
  (out/'smoke.json').write_text(json.dumps({'status':'passed','version':crossmet_pmn.__version__,'report_tested':a.report,'scope':'installation and example run'},indent=2),encoding='utf8')
  print('Smoke passed')
 if __name__=='__main__':main()

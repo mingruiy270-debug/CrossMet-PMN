@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" fill="none">
+  <defs>
+    <linearGradient id="teal">
+      <stop stop-color="#50988B" stop-opacity="0"/>
+      <stop offset=".44" stop-color="#24796E"/>
+      <stop offset="1" stop-color="#2D7B7C"/>
+    </linearGradient>
+    <linearGradient id="sea">
+      <stop stop-color="#5D9F8E" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#64A592"/>
+      <stop offset="1" stop-color="#85B89C"/>
+    </linearGradient>
+    <path id="wave" d="M0 158C181 166 168 16 317 58S424 250 664 91"/>
+    <path id="valley" d="M0 23C203 44 242 266 400 145S560 -28 669 88"/>
+    <g id="lines">
+      <use href="#wave"/>
+      <use href="#wave" transform="matrix(1 0 0 .945 0 7)"/>
+      <use href="#wave" transform="matrix(1 0 0 .89 0 14)"/>
+      <use href="#wave" transform="matrix(1 0 0 .835 0 21)"/>
+    </g>
+    <g id="current">
+      <use href="#valley"/>
+      <use href="#valley" transform="translate(-6 4)"/>
+      <use href="#valley" transform="translate(-12 8)"/>
+      <use href="#valley" transform="translate(-18 12)"/>
+    </g>
+  </defs>
+  <g stroke="url(#teal)" stroke-width=".95" opacity=".65">
+    <use href="#lines"/>
+    <use href="#lines" transform="matrix(1 0 0 .78 0 28)"/>
+    <use href="#lines" transform="matrix(1 0 0 .61 0 50)"/>
+    <use href="#lines" transform="matrix(1 0 0 .47 0 68)"/>
+  </g>
+  <g stroke="url(#sea)" stroke-width=".85" opacity=".68">
+    <use href="#current"/><use href="#current" transform="translate(-24 16)"/>
+    <use href="#current" transform="translate(-48 32)"/><use href="#current" transform="translate(-72 48)"/>
+  </g>
+  <path d="M55 185C233 192 193 -12 372 51S500 218 656 189" stroke="#BB8C39" stroke-width="1.1" stroke-dasharray="2 5" opacity=".78"/>
+  <g fill="#267970" stroke="#F3F8F0" stroke-width="2.5">
+    <circle cx="206" cy="78" r="5"/><circle cx="317" cy="58" r="6"/>
+    <circle cx="400" cy="145" r="7"/><circle cx="558" cy="63" r="5"/>
+    <circle cx="508" cy="165" r="5"/>
+    <circle cx="372" cy="51" r="5" fill="#D39E3C"/><circle cx="280" cy="74" r="4" fill="#D39E3C"/>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>CrossMet-PMN · Study reports</title>
+  <link rel="icon" type="image/svg+xml" href="{{ assets }}/logo.svg">
+  <link rel="stylesheet" href="{{ assets }}/style.css">
+  <link rel="stylesheet" href="{{ assets }}/identity.css">
+</head>
+<body class="collection">
+  {% macro label(en, zh) -%}<span data-zh="{{ zh }}">{{ en }}</span>{%- endmacro %}
+  <main>
+    <header class="collection-top">
+      <h1>{{ label('Study reports', '研究报告') }}</h1>
+      <div class="collection-tools">
+        <span class="offline"><i></i>{{ label('Offline', '离线') }}</span>
+        <button type="button" id="lang" aria-label="切换到中文" lang="zh-CN">中文</button>
+      </div>
+    </header>
+    <div class="intro-banner">
+      <img src="{{ assets }}/logo.svg" alt="">
+      <div class="identity-copy">
+        <div class="identity-name">CrossMet<span>-PMN</span></div>
+        <p>{{ label('Candidate prioritisation & evidence audit', '候选因子优先排序与证据审计') }}</p>
+      </div>
+    </div>
+    {% for group in groups %}
+    <section>
+      <h2>{{ label(*group.title) }}</h2>
+      <p>{{ label(*group.description) }}</p>
+      <div class="cards">
+        {% for case in group.cases %}
+        <article>
+          <div class="case-head">
+            <span class="study-tag" data-cancer="{{ case.cancer }}">{{ case.cancer }}</span>
+            <span class="case-organs">{{ label(*case.organs) }}</span>
+          </div>
+          <h3>{{ case.study }}</h3>
+          <p>{{ label(*case.summary) }}</p>
+          <div class="case-foot">
+            <small>{{ case.records }} {{ label('rankings','条排名') }} · {{ case.dossiers }} {{ label('dossiers','份档案') }}</small>
+            <a href="{{ case.path }}/index.html" data-study="{{ case.study }}">
+              {{ label('Open', '打开') }}
+              <svg class="home-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <footer>
+      <span>CrossMet-PMN {{ version }}</span>
+      <a href="{{ assets }}/THIRD_PARTY.md">{{ label('Data sources and terms of use','数据来源与使用条款') }}</a>
+    </footer>
+  </main>
+  <script src="{{ assets }}/collection.js"></script>
+</body>
+</html>

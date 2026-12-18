@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.3 — 2026-12-18
+
+- Added the CrossMet-PMN logo to the report home, navigation, browser tab and repository.
+- Grouped the six reports by expression input and added an English and Chinese study selector that preserves the selected language when opening a report.
+- Kept the ranking, evidence, evaluation and dossier data unchanged.
+
 ## 0.7.2 — 2026-12-18
 
 - Corrected the GSE41258 configuration paths to the packaged components and evidence files.

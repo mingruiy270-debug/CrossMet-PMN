@@ -262,7 +262,7 @@ def build_report(results,out,context=None):
         from jinja2 import Environment,FileSystemLoader,select_autoescape
         from plotly.offline import get_plotlyjs
         for d in ('assets','data','sources','figures'): (out/d).mkdir()
-        for name in ('app.js','style.css','logo.svg','palette.json'):shutil.copyfile(ASSETS/name,out/'assets'/name)
+        for name in ('app.js','style.css','logo.svg','palette.json','identity.css','contours.svg','collection.js'):shutil.copyfile(ASSETS/name,out/'assets'/name)
         shutil.copyfile(ASSETS/'Plotly-LICENSE.txt',out/'assets/Plotly-LICENSE.txt')
         for name in ('THIRD_PARTY.md','CellChat-GPL-3.0.txt','Project-LICENSE.txt'):
             shutil.copyfile(ASSETS/name,out/'assets'/name)
@@ -311,36 +311,43 @@ def build_report(results,out,context=None):
 
 
 def collection_index(root):
-    """Build a local entry for already completed child reports; no scientific aggregation."""
-    root=Path(root)
-    cases={
-        'crc41258': ('CRC','GSE41258','Lung · Liver','Primary and lesion expression'),
-        'pdac62452-main': ('PDAC','GSE62452','Liver · Lung','Source ranking'),
-        'op1-gse6988': ('CRC','GSE6988','Liver','13 methods, including ties'),
-    }
-    if (root/'reports').is_dir():
-        cases=dict(zip(('reports/'+k for k in ('frozen_crc41258','frozen_pa1_main','frozen_op1_gse6988')),cases.values()))
-        cases.update({
-            'reports/raw_crc_rma':('CRC','GSE41258','Lung · Liver','CEL/RMA · Joint and source rankings'),
-            'reports/raw_pdac_rma':('PDAC','GSE62452','Lung · Liver','CEL/RMA · Source ranking'),
-            'reports/raw_brca_specimen':('Breast cancer','GSE42568','Lung','CEL/RMA · Specimen-level exploration'),
-        })
-    assets=next(iter(cases))+'/assets'
-    cards=[]
-    for case,(cancer,study,organs,methods) in cases.items():
-        r=json.loads((root/case/'report.json').read_text(encoding='utf-8'))
-        if r['status']!='complete' or not (root/case/'index.html').is_file():
-            raise ValueError('Missing or incomplete report: '+case)
-        cards.append(f"""<article class="panel study-card"><div class="kicker">{cancer} · {organs}</div>
-        <h2>{study}</h2><p>{methods}</p><p>{r["ranking_rows"]:,} ranking records · {r["dossiers"]:,} dossiers</p>
-        <div class="card-links"><a href="{case}/index.html">Open report / 打开报告 →</a></div></article>""")
-    split='<h2 style="margin-top:32px">CEL/RMA expression data / 芯片数据重新拟合</h2><div class="cards">'+''.join(cards[3:])+'</div>' if len(cards)>3 else ''
-    html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CrossMet-PMN · Study reports</title><link rel="stylesheet" href="{assets}/style.css">
-    <style>body{{display:block;height:auto;overflow:auto}}main{{padding:24px;max-width:1220px;margin:auto}}.cards{{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}}article a{{text-decoration:underline}}</style>
-    </head><body><main><div class="kicker">CrossMet-PMN {__version__} · Offline / 离线</div>
-    <h1>Study reports / 研究报告</h1><p>Choose a study, then select the organ to explore the rankings and evidence.<br>选择研究和靶器官，查看候选排序与证据。</p>
-    <h2>Primary study examples / 论文分析示例</h2><div class="cards">{''.join(cards[:3])}</div>{split}
-    </main></body></html>"""
-    (root/'index.html').write_text(html,encoding='utf-8')
+    """Link complete study reports, preserving each report's scientific context."""
+    from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+    root = Path(root)
+    grouped = (root / 'reports').is_dir()
+    folders = ('reports/frozen_crc41258', 'reports/frozen_pa1_main', 'reports/frozen_op1_gse6988') if grouped else (
+        'crc41258', 'pdac62452-main', 'op1-gse6988')
+    assets = folders[0] + '/assets'
+    lungs_liver = ('Lung · Liver', '肺 · 肝')
+
+    def study(path, cancer, accession, organs, description):
+        directory = root / path
+        report = json.loads((directory / 'report.json').read_text(encoding='utf-8'))
+        if report['status'] != 'complete' or not (directory / 'index.html').is_file():
+            raise ValueError('Missing or incomplete report: ' + path)
+        return dict(path=path, cancer=cancer, study=accession, organs=organs, summary=description,
+                    records=f"{report['ranking_rows']:,}", dossiers=f"{report['dossiers']:,}")
+
+    groups = [dict(
+        title=('Study analyses', '论文分析'),
+        description=('Explore candidate rankings based on the original processed expression data.',
+                     '查看基于原研究处理后表达数据的候选排序。'),
+        cases=[
+            study(folders[0], 'CRC', 'GSE41258', lungs_liver, ('Joint and source rankings', '联合排序与源端排序')),
+            study(folders[1], 'PDAC', 'GSE62452', ('Liver · Lung', '肝 · 肺'), ('Source ranking · 7 methods', '源端排序 · 7 种方法')),
+            study(folders[2], 'CRC', 'GSE6988', ('Liver','肝'), ('External cohort · 13 methods', '外部队列 · 13 种方法')),
+        ])]
+    if grouped:
+        groups.append(dict(
+            title=('CEL/RMA analyses', 'CEL/RMA 分析'),
+            description=('Compare results from expression models fitted to RMA-normalised microarray data.',
+                         '查看芯片原始数据经 RMA 标准化并重新拟合后的结果。'),
+            cases=[
+                study('reports/raw_crc_rma', 'CRC', 'GSE41258', lungs_liver, ('Joint and source rankings', '联合排序与源端排序')),
+                study('reports/raw_pdac_rma', 'PDAC', 'GSE62452', lungs_liver, ('Source ranking · 7 methods', '源端排序 · 7 种方法')),
+                study('reports/raw_brca_specimen', 'BRCA', 'GSE42568', ('Lung','肺'), ('Exploratory specimen ranking', '标本层探索性排序')),
+            ]))
+    env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(['html']))
+    html = env.get_template('collection.html').render(groups=groups, assets=assets, version=__version__)
+    (root / 'index.html').write_text(html, encoding='utf-8')

@@ -1,16 +1,16 @@
-# CrossMet-PMN
+<h1><img src="src/crossmet_pmn/report_assets/logo.svg" width="48" height="48" align="absmiddle" alt=""> CrossMet-PMN</h1>
 
-**Candidate prioritisation and evidence audit · v0.7.2 · Python 3.12**
+**Candidate prioritisation and evidence audit · v0.7.3 · Python 3.12**
 
-[Download v0.7.2](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.2) · [Study results](supporting_results/README.md) · [Receiver decisions](supporting_results/receiver_adjudications.tsv) · [Citation](CITATION.cff)
+[Download v0.7.3](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.3) · [Study results](supporting_results/README.md) · [Receiver decisions](supporting_results/receiver_adjudications.tsv) · [Citation](CITATION.cff)
 
 CrossMet-PMN ranks genes encoding potential extracellular source proteins for a specified cancer and target organ. The joint ranking combines primary and lesion expression with source-cell and receptor evidence. The source ranking uses the primary contrast alone for its expression component and can also be used when lesion data are unavailable. Each dossier shows the component scores, receptor assumptions and source records.
 
 ## Paper and software
 
-**CrossMet-PMN: interpretable evidence integration and auditing for extracellular candidate prioritisation in metastatic organ contexts** has been accepted by *BioData Mining*. The paper used [v0.7.0](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.0). Version 0.7.2 uses the same scoring rules and numerical inputs. It includes the receptor decisions and resource descriptions from the accepted paper, updated offline reports and an expanded R dependency installer.
+**CrossMet-PMN: interpretable evidence integration and auditing for extracellular candidate prioritisation in metastatic organ contexts** has been accepted by *BioData Mining*. The paper used [v0.7.0](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/tag/v0.7.0). Version 0.7.3 uses the same scoring rules and numerical inputs. The offline reports group the six examples by expression input. Choose a study, then select an organ to explore its rankings.
 
-**Browse without installing.** Download [the offline reports](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.2/crossmet_pmn-0.7.2-reports.zip), extract the entire ZIP and open `index.html`. Search for MXRA5 in the CRC lung example. Its 14 receptor units include AGER and AXL as network predictions. The lung measurements enter the score, while the cited study left binding to both receptors untested. See [Table S1d and the scoring rule](docs/result-identities.md#receiver-selection-and-binding-evidence).
+**Browse without installing.** Download [the offline reports](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.3/crossmet_pmn-0.7.3-reports.zip), extract the entire ZIP and open `index.html`. Under **Study analyses**, open GSE41258, select Lung and search for MXRA5. Its 14 receptor units include AGER and AXL as network predictions. The lung measurements enter the score, while the cited study left binding to both receptors untested. See [Table S1d and the scoring rule](docs/result-identities.md#receiver-selection-and-binding-evidence).
 
 ## Install
 
@@ -46,20 +46,20 @@ python3.12 -m venv .venv
 Open `reports/crc/index.html` locally. Keep the report directory intact when moving it. Use a fresh output directory for every run. The core installation (`.` without the report extra) uses only the Python standard library. Dependency installation can require internet access. Scoring and browsing the saved reports work offline.
 
 ### Install from the wheel instead of source
- Download the [wheel](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.2/crossmet_pmn-0.7.2-py3-none-any.whl) and the [example ZIP](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.2/crossmet_pmn-0.7.2-examples.zip). Extract the ZIP and put the wheel in the directory containing `examples/` and `docs/`. Open a terminal there and use the commands for your system.
+ Download the [wheel](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.3/crossmet_pmn-0.7.3-py3-none-any.whl) and the [example ZIP](https://github.com/mingruiy270-debug/CrossMet-PMN/releases/download/v0.7.3/crossmet_pmn-0.7.3-examples.zip). Extract the ZIP and put the wheel in the directory containing `examples/` and `docs/`. Open a terminal there and use the commands for your system.
 
 **Windows PowerShell**
 
 ```powershell
 python -m venv .venv
-& ./.venv/Scripts/python.exe -m pip install -c docs/constraints.txt "./crossmet_pmn-0.7.2-py3-none-any.whl[report]"
+& ./.venv/Scripts/python.exe -m pip install -c docs/constraints.txt "./crossmet_pmn-0.7.3-py3-none-any.whl[report]"
 ```
 
 **Linux**
 
 ```sh
 python3.12 -m venv .venv
-./.venv/bin/python -m pip install -c docs/constraints.txt "./crossmet_pmn-0.7.2-py3-none-any.whl[report]"
+./.venv/bin/python -m pip install -c docs/constraints.txt "./crossmet_pmn-0.7.3-py3-none-any.whl[report]"
 ```
 
 Continue with `--version`, `validate`, `run` and `report` in the platform instructions above. The wheel and Python source distribution contain the program. The example ZIP supplies the data, raw recipes and [dependency constraints](docs/constraints.txt).
