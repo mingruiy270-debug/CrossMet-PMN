@@ -91,11 +91,11 @@
     "K_upper"
   ],
   "case_id": "E2E_CRC41258_C1",
-  "version": "stage3.1",
-  "input": "inputs/normalized.tsv.gz",
+  "version": "6A.1",
+  "input": "inputs/components.tsv.gz",
   "context": "inputs/context.tsv.gz",
-  "curated": "inputs/curated.tsv",
-  "scope": "processed frozen components; no raw-data fitting; no benchmark rerun",
+  "curated": "inputs/facts.jsonl.gz",
+  "scope": "GSE41258 expression, source and organ components for candidate ranking",
   "missing_token": "NA",
   "python_tested": "3.12.10"
 }

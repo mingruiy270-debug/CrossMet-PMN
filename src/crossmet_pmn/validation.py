@@ -35,6 +35,10 @@ def load_recipe(path):
     if r['label_version']!=('PD1' if family=='PA1' else 'BC1'):raise ValueError('wrong frozen label version')
     if family=='CRC':
         cfg=json.loads(local(root,r['crc_config']).read_text(encoding='utf-8'));crc.validate(rows,cfg)
+        if cfg.get('version')=='6A.1':
+            for field,recipe_field in [('input','components'),('curated','facts'),('context','context')]:
+                if cfg.get(field)!=r[recipe_field]:
+                    raise ValueError('GSE41258 file differs from recipe: '+field)
         cc=list(table(local(root,r['context'])));context={(q['target'],q['gene_key']):q for q in cc}
         if len(context)!=len(rows) or set(context)!={(q['target'],q['gene_key']) for q in rows}:raise ValueError('context identity coverage')
         for q in rows:

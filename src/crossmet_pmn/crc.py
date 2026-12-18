@@ -1,7 +1,7 @@
 """Processed-input CRC evidence integration, stdlib only; no network or fitting."""
 from pathlib import Path
 import argparse, collections, csv, gzip, json, math, tempfile, os
-VERSION = "0.2.0-stage5"
+from . import __version__ as VERSION
 METHODS = ("D1", "source_D", "S_K")
 BUDGETS = (10, 20, 50, 100)
 FIXED = ("TIMP1", "VEGFA", "MXRA5", "AHCY")
@@ -97,9 +97,9 @@ def ranks_weights(items):
 
 def validate(rows, cfg):
     if cfg["methods"] != list(METHODS) or cfg["budgets"] != list(BUDGETS):
-        raise ValueError("not the frozen stage3 methods/budgets")
+        raise ValueError("GSE41258 requires D1, source_D and S_K with budgets 10, 20, 50 and 100")
     if len(rows) != 25004 or cfg["N_U0"] != 12502:
-        raise ValueError("requires complete CRC first-case universe")
+        raise ValueError("GSE41258 requires 12,502 genes for each of two organs")
     if set(rows[0]) != set(cfg["input_columns"]):
         raise ValueError("input whitelist mismatch")
     if any(f.lower().startswith(("score", "rank", "hit")) for f in rows[0]):
@@ -119,7 +119,7 @@ def validate(rows, cfg):
                     ("resource_snapshot","C1_reviewed"),("receiver_profile","GTEx_bulk_main"),
                     ("denominator_policy","historical_frozen")):
             if r[f] != v:
-                raise ValueError("wrong frozen context: "+f)
+                raise ValueError("Mismatched GSE41258 reference: "+f)
         for f in cfg["nonnullable_numeric_columns"]+cfg["nullable_numeric_columns"]:
             x = number(r[f], f in cfg["nullable_numeric_columns"])
             if x is not None and not 0 <= x <= 1:
@@ -182,8 +182,8 @@ def scoring(rows):
                            profile="source_expression_plus_organ_resource_context" if method=="source_D" else "joint_DSK" if method=="D1" else "source_knowledge_baseline",
                            score_lower=sc[g]["lower"][method],score_upper=sc[g]["upper"][method],
                            score_ranking_key=key(sc[g]["lower"][method]),rank_all=ar,rank_eligible=er,
-                           evaluation_id="stage3_technical_only",label_version="not_used_for_scoring",
-                           source_path="inputs/normalized.tsv.gz",source_row_key=target+"|"+g,
+                           evaluation_id="ranking_only",label_version="not_used_for_scoring",
+                           source_path="inputs/components.tsv.gz",source_row_key=target+"|"+g,
                            study_id="GSE41258",evidence_family_id="not_an_independent_evaluation",
                            row_id=target+"|"+method+"|"+r["entrez_id"])
                 for k in BUDGETS:

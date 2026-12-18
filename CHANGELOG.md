@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2 — 2026-12-18
+
+- Corrected the GSE41258 configuration paths to the packaged components and evidence files.
+- Linked supplementary records by ID and distinguished study identifiers from downloadable files.
+- Added a check that the GSE41258 configuration agrees with its recipe.
+
 ## 0.7.1 — 2026-12-18
 
 - Enabled standalone wheel installation with the example archive and its dependency constraints.

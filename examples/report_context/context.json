@@ -4,5 +4,5 @@
   "records": "records.tsv",
   "sources": "source_records.jsonl.gz",
   "redistribution_status": "local_only",
-  "scope": "project-level context; no automatic cross-scene attribution"
+  "scope": "Supplementary analyses by study and task"
 }

@@ -2,7 +2,13 @@
 
 These tables give the recorded results for shortlist retrieval, resource sensitivity, expression-test calibration, paired LCM measurements and recurrence-site comparisons. The 222 records in `examples/report_context` supply accompanying context. Multiple configurations from one cohort share their study identity.
 
-The source locators beginning with `historical_v1.21:` or `scientific_record:` identify the table or procedure that generated a record. Use the factor weights, evaluation matrix and curves to check reported shortlist metrics. The simulation and LCM tables report completed experiments.
+## Finding a source record
+
+The evaluation matrix has 5,440 recovery rows and 222 supplementary records. Each `row_id` identifies one result.
+
+- For recovery rows, `scientific_record:` identifies the originating analysis. These identifiers are provenance labels, not paths to downloaded files. The original selection is recorded in `source_row_key`. The matrix contains the reported values. For the strict reference sets in the 16 external CRC and PDAC configurations, join [budget curves](budget_curves.tsv.gz) by scenario, track, method, budget and label version. The [factor table](factor_recovery.tsv) shows the individual weights at budget 20.
+- For supplementary records, match `row_id` to `context_id` in [the accompanying records](../examples/report_context/source_records.jsonl.gz). Each record contains the original analysis identifier, selector and values. The corresponding `payload_json` in [the context table](../examples/report_context/records.tsv) contains the same values.
+- The [interpretation table](interpretation_changes.tsv) stores the earlier interpretation in `old_claim_json` next to the current interpretation. Its analysis identifiers use the same `scientific_record:` convention.
 
 For the exploratory three-study CRC comparison, the changes in supported liver factors at 20 eligible genes were +1 in GSE14297, 0 in GSE41258 and −1 in GSE6988 relative to the single-study source ranking. The formal ranking profiles remain D1 and source_D.
 

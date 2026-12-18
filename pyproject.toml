@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crossmet-pmn"
-version = "0.7.1"
+version = "0.7.2"
 description = "Rank extracellular candidates and trace their supporting evidence across metastatic organ contexts"
 readme = "README.md"
 license = "MIT"

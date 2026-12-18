@@ -32,6 +32,20 @@ class Contract(unittest.TestCase):
     def test_answer_injection(self):self.invalid(lambda:self.change(lambda q:[r.update(expected_score='0') for r in q]))
     def test_nonfinite(self):self.invalid(lambda:self.change(lambda q:q[0].update(Primary='nan')))
     def test_double_hpa_bound(self):self.invalid(lambda:self.change(lambda q:q[0].update(K_upper=str(float(q[0]['K_upper'])+.5))))
+    def test_crc_file_references(self):
+        folder=self.root/'crc'
+        shutil.copytree(self.examples/'frozen_crc41258',folder)
+        recipe=folder/'recipe.json'
+        p=folder/json.loads(recipe.read_text(encoding='utf8'))['crc_config']
+        cfg=json.loads(p.read_text(encoding='utf8'))
+        if cfg.get('version')!='6A.1':
+            self.skipTest('Earlier input version')
+        for field in ('input','curated','context'):
+            self.assertTrue((folder/cfg[field]).is_file())
+        cfg['curated']='inputs/missing.jsonl.gz'
+        write_json(p,cfg)
+        with self.assertRaisesRegex(ValueError,'differs from recipe'):
+            load_recipe(recipe)
     def test_missing_file(self):self.invalid(lambda:(self.bundle/self.recipe['sources']).unlink())
     def test_bad_gzip(self):self.invalid(lambda:(self.bundle/self.recipe['components']).write_bytes(b'not gzip'))
     def test_malformed_tsv(self):self.invalid(lambda:write_table(self.bundle/self.recipe['components'],[{'x':'1','x2':'2'}]))

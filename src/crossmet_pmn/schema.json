@@ -1,6 +1,5 @@
 {
   "schema_version": "6A.1",
-  "baseline_interface": "stage5.2",
   "scientific_baseline": "v2.1",
   "rules": {
     "UNREVIEWED_NOT_NEGATIVE": {

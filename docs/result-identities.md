@@ -1,6 +1,6 @@
 # Result identities and evidence limits
 
-Choose the example by the biological task and the expression input. The six examples use the same ranking rules in versions 0.7.0 and 0.7.1. For a given study, a fresh CEL fit records its own preprocessing and expression model.
+Choose the example by the biological task and the expression input. The six examples use the same ranking rules in versions 0.7.0 through 0.7.2. For a given study, a fresh CEL fit records its own preprocessing and expression model.
 
 | Identity | Ranking rows / dossiers | Meaning |
 |---|---:|---|
